@@ -1,7 +1,7 @@
 """Builds site/citizen_data.json: simplified paths for the 126 current seats (already in seats.json),
 the 126 pre-2023 outlines (DataMeet) in the same map frame, and the per-seat numbers.
 Usage: python3 build_citizen_data.py REPO_ROOT PATH_TO_UNSIMPLIFIED_2023_GEOJSON"""
-import json,math,sys
+import json,math,sys,csv
 from shapely.geometry import shape
 from shapely import make_valid
 R,MIR=sys.argv[1:3]
@@ -26,4 +26,9 @@ for f in json.load(open(R+'/data/geo/assam_assembly_pre2023_datameet_simplified.
     p=f['properties']; g=make_valid(shape(f['geometry']))
     old.append({'no':p['ac_no'],'name':p['ac_name'].title(),'lok':p['lok_sabha'].title(),'d':path(g,0.004)})
 seats=[{k2:s[k2] for k2 in ('no','name','res','district','pop','sc','st','dev_state','dev_dist','dist_avg','d','pc','rel','rband','lang','lband')} for s in S['seats']]
-json.dump({'W':S['W'],'H':S['H'],'state_avg':S['state_avg'],'seats':seats,'old':old,'pcs':[{'no':p['no'],'name':p['name'],'d':p['d']} for p in S['pcs']]},open(R+'/site/citizen_data.json','w'),separators=(',',':'))
+IND={int(r['seat_no']):r for r in csv.DictReader(open(R+'/data/indicators_seats_2023.csv'))}
+for s_ in seats: s_['hull']=float(IND[s_['no']]['hull_fill']); s_['hull_rank']=int(IND[s_['no']]['hull_fill_rank_of_126'])
+DI={}
+for r in csv.DictReader(open(R+'/data/indicators_districts_2023.csv')):
+    if float(r['district_share_pct'])>=10: DI.setdefault(r['district'],[]).append({k:r[k] for k in ('group','basis','district_share_pct','seats','seats_over_half','seats_over_half_if_even','dissimilarity')})
+json.dump({'dist_ind':DI,'W':S['W'],'H':S['H'],'state_avg':S['state_avg'],'seats':seats,'old':old,'pcs':[{'no':p['no'],'name':p['name'],'d':p['d']} for p in S['pcs']]},open(R+'/site/citizen_data.json','w'),separators=(',',':'))

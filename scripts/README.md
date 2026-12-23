@@ -1,8 +1,24 @@
-# Scripts (reference, not yet runnable as-is)
-Written in a scratch workspace; paths such as /home/claude/... and /mnt/user-data/uploads/... are hard-coded.
-Rough order: `p5.py` (Paper-5 seats), `p6.py` (Paper-6 units), `p7.py` (Paper-7 Lok Sabha), `parse_rel.py` (Census C-01 tables to tidy CSV),
-`build_data.py` and `build_pc.py` (the explorer's seats.json; the outline files they read are included in `data/geo/`, in simplified form),
-`pipe.py` (religion estimates, 2023 seats), `pipe_old.py` (same on the 1976 outlines).
-`p5.py` also reads a legacy area-estimate file that is not shipped; that part is only a cross-check and can be removed.
-Libraries: pandas, shapely, pyshp, pyproj, openpyxl, xlrd. Making these paths configurable is on the to-do list.
-Inputs the scripts expect are in `data/source_data/` (unzip the SEDAC file; extract the C-01 tidy CSV is already tidy) and `data/geo/`.
+# Scripts
+
+What can be re-run from this repository alone, and what needs files you download yourself.
+
+## Runs from the repository alone
+| Script | What it does | Command (from the repo root) |
+|---|---|---|
+| `validate.py` | 12 checks of the data tables against the Commission's published totals | `python3 scripts/validate.py` |
+| `build_language_estimates.py` | Rebuilds the mother-tongue estimates (seats and Lok Sabha seats) from the tidy census table, the SEDAC village map and the outlines in `data/geo/` | `python3 scripts/build_language_estimates.py out/` |
+| `build_indicators.py` | Shape (compactness) and district-level concentration indicators for the 2023 seats | `python3 scripts/build_indicators.py` |
+| `test_language_bands.py` | The tehsil spread test behind the language error bands | see the file header |
+| `build_citizen_data.py` | Builds `site/citizen_data.json` for the map view (needs the unsimplified 2023 outline file, see the header) | see the file header |
+
+The repository ships simplified outlines, so a rebuild can differ from the published estimates by a few tenths of a point per seat (largest seat difference when tested: 0.5 points).
+
+## Needs the original downloads
+| Script | Input you need |
+|---|---|
+| `parse_lang.py FOLDER [OUT.csv]` | The four Census C-16 files from censusindia.gov.in (names in the file header). Reproduces `data/source_data/census_C16_..._tidy.csv` byte for byte. |
+| `parse_rel.py FOLDER` | The Census C-01 religion files for 2001 and 2011 (names in the file). |
+| `p5.py`, `p6.py`, `p7.py` | Text extracted from the Commission's Papers 5, 6 and 7 (PDFs are in `data/source_data/`). Paths inside are from the original workspace. |
+| `build_data.py`, `build_pc.py`, `pipe.py`, `pipe_old.py` | Reference copies of the religion and explorer build. Paths inside are from the original workspace and need editing. `pipe.py` and `pipe_old.py` are the religion version of what `build_language_estimates.py` now does cleanly. |
+
+Libraries: pandas, shapely (2.x), pyshp, pyproj, openpyxl, xlrd.

@@ -48,5 +48,11 @@ Same as the religion comparison, for language. Hill Lok Sabha seats rest on very
 ## COUNTED_districts_language_2001_2011.csv
 Counted district shares of the seven named languages, 2001 and 2011, for the six districts used in the religion comparison. Language code numbers changed between the two censuses (for example Mishing is 086 in 2001 and 087 in 2011), so rows were matched by name.
 
+## indicators_seats_2023.csv
+One row per seat: area_km2, hull_fill, polsby_popper, hull_fill_rank_of_126 (1 = most compact). See docs/METHODS.md section 4c.
+
+## indicators_districts_2023.csv
+One row per district and group (districts with 2+ seats; groups between 2% and 98% of the district): basis (counted or estimate), district_share_pct, dissimilarity, seats_over_half, seats_over_half_if_even. Reading aid, not a verdict. See docs/METHODS.md section 4c.
+
 ## Known limits
 2001 base; religion by seat is estimated; hill seats and Guwahati use district or block rows; old outlines are loose; the census does not count OBC or other castes.

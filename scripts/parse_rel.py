@@ -1,3 +1,4 @@
+import sys
 import xlrd, csv, re
 def load(p,yr):
     s=xlrd.open_workbook(p).sheet_by_index(0)
@@ -15,7 +16,7 @@ def load(p,yr):
             except: row[k]=0
         out.append(row)
     return out
-A=load('/mnt/user-data/uploads/abb88605-PC01_C01_18.xls',2001)+load('/mnt/user-data/uploads/457d5482-DDW18C-01_MDDS.XLS',2011)
+A=load(sys.argv[1].rstrip('/')+'/PC01_C01_18.xls',2001)+load(sys.argv[1].rstrip('/')+'/DDW18C-01_MDDS.XLS',2011)
 with open('religion_all.csv','w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=list(A[0].keys())); w.writeheader(); w.writerows(A)
 import collections
