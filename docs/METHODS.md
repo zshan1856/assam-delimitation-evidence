@@ -29,6 +29,10 @@ Steps: each village polygon takes its block's **rural** religion mix; each town 
 ### Error test
 The same smoothing was run on SC and ST shares, where true seat figures exist (Paper-5). Seat level: median error 1.8 points (ST) and 1.1 (SC); 90th percentile 8.8 and 5.3; worst 19.9 and 11.9. District level: median 0.1, worst 10.1. Band +-9 points is the 9-in-10 figure for ST (the harsher case).
 
+## 4b. Language estimates (EST, mother tongue)
+Same method as religion, with Census 2001 table C-16 block (rural) and town rows. Seven named groups plus "other". State check: estimated shares across all covered seats are close to the counted state shares (Assamese 50.3 estimated against 48.8 counted; Bengali 28.3 against 27.5; Bodo 4.9 against 4.9; Hindi 5.8 against 5.9; Mishing 2.0 against 1.9). The gap in Assamese and Karbi comes from the hills, which the village map barely covers; hill seats use the district row instead. Error bands copied from religion (+-9, 12 or 15) but **not tested separately for language**.
+Mother tongue is not ethnicity or religion. The census groups varieties under larger languages and the grouping changed between 2001 and 2011.
+
 ## 5. Districts, 2001 against 2011 (counted)
 From the two C-01 tables (district rows). Muslim share, same census district: Dhubri 74.3 to 79.7; Morigaon 47.6 to 52.6; Nagaon 51.0 to 55.4; Karimganj 52.3 to 56.4; Lakhimpur 16.1 to 18.6; Tinsukia 3.5 to 3.6. Kokrajhar is not comparable (2003 boundary change). See `data/COUNTED_districts_religion_2001_2011.csv`.
 

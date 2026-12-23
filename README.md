@@ -29,7 +29,7 @@ stated rules, and who lives where. It shows **indicators and evidence. It does n
 - **counted**: printed in the Commission's papers from Census 2001.
 - **as printed**: figures the Commission calculated (Paper-7), checked by us.
 - **calculated**: our arithmetic on counted figures.
-- **estimate**: religion shares. The census publishes religion for blocks and towns, not seats, so each village polygon takes its block's rural mix and people are split across seats by map overlap. Seat-level error is about 2 points typically and up to about 9 for 9 in 10 seats (tested on SC and ST shares, where true figures exist). Wider for hill seats and Guwahati. Columns beginning `EST_` are estimates.
+- **estimate**: religion and mother-tongue shares. The census publishes religion for blocks and towns, not seats, so each village polygon takes its block's rural mix and people are split across seats by map overlap. Seat-level error is about 2 points typically and up to about 9 for 9 in 10 seats (tested on SC and ST shares, where true figures exist). Wider for hill seats and Guwahati. Columns beginning `EST_` are estimates. Mother tongue (language spoken in childhood) is a partial proxy for community and is not ethnicity.
 
 ## Headline findings so far (all 2001 base, see METHODS for limits)
 - The Commission's stated rules (district seats from density-band averages, reservation by highest share, villages and wards never split) check out against its own printed figures in all but one borderline rounding case (Kamrup Metropolitan).

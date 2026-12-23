@@ -37,5 +37,15 @@ Census district rows, counted, for districts whose boundaries did not change bet
 ## geo/ and assam_seats_2023.geojson
 Outlines are simplified and credited in `geo/ATTRIBUTION.md`. `assam_seats_2023.geojson` joins the 2023 outlines to the columns above, for GIS use; it carries the outline source's terms, not ours.
 
+## EST_language_seats_2023.csv (one row per assembly seat)
+Estimated mother-tongue shares (Census 2001 table C-16), same method and error bands as religion. Columns: EST_assamese_pct, EST_bengali_pct, EST_bodo_pct, EST_hindi_pct, EST_nepali_pct, EST_mishing_pct, EST_karbi_pct, EST_other_pct (everything else), EST_error_band_points, EST_method. **Mother tongue is the language spoken in childhood. It is not ethnicity or religion.** The census groups some local varieties under larger languages (for example Rajbangsi under Bengali, Goalpariya under Assamese in some tables), and the grouping changed between 2001 and 2011.
+Hill seats (108-112 Karbi Anglong, 113 North Cachar Hills) use the 2001 district row (band 15); Guwahati seats 33, 35, 36 use the Guwahati block row (band 15).
+
+## EST_lok_sabha_1976_vs_2023_language.csv
+Same as the religion comparison, for language. Hill Lok Sabha seats rest on very few covered people; treat as missing.
+
+## COUNTED_districts_language_2001_2011.csv
+Counted district shares of the seven named languages, 2001 and 2011, for the six districts used in the religion comparison. Language code numbers changed between the two censuses (for example Mishing is 086 in 2001 and 087 in 2011), so rows were matched by name.
+
 ## Known limits
 2001 base; religion by seat is estimated; hill seats and Guwahati use district or block rows; old outlines are loose; the census does not count OBC or other castes.

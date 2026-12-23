@@ -1,0 +1,127 @@
+seat_no,seat_name,district,EST_assamese_pct,EST_bengali_pct,EST_bodo_pct,EST_hindi_pct,EST_nepali_pct,EST_mishing_pct,EST_karbi_pct,EST_other_pct,EST_error_band_points,EST_method
+1,Gossaigaon,Kokrajhar,14.0,22.5,21.0,2.0,0.8,0.0,0.0,39.7,9,village-join
+2,Dotma,Kokrajhar,21.9,19.5,30.1,1.9,1.2,0.0,0.0,25.4,9,village-join
+3,Kokrajhar,Kokrajhar,19.9,23.1,36.9,6.0,2.8,0.0,0.0,11.2,9,village-join
+4,Baokhungri,Kokrajhar,33.7,18.8,29.2,3.5,1.7,0.0,0.0,13.0,9,village-join
+5,Parbatjhora,Kokrajhar,56.7,20.3,10.4,1.0,0.4,0.0,0.0,11.2,9,village-join
+6,Golakganj,Dhubri,67.9,22.7,1.6,3.1,0.2,0.0,0.0,4.5,9,village-join
+7,Gauripur,Dhubri,75.4,13.4,3.6,1.0,0.2,0.0,0.0,6.3,9,village-join
+8,Dhubri,Dhubri,71.8,17.8,1.3,6.2,0.2,0.0,0.0,2.7,9,village-join
+9,Birsing Jarua,Dhubri,65.5,30.0,2.1,0.7,0.1,0.0,0.0,1.6,9,village-join
+10,Bilasipara,Dhubri,76.9,14.4,3.5,3.2,0.2,0.0,0.0,1.7,9,village-join
+11,Mankachar,South Salmara,50.6,48.1,0.0,0.6,0.0,0.0,0.0,0.6,9,village-join
+12,Jaleshwar,Goalpara,37.9,46.2,0.9,0.8,0.1,0.0,0.0,14.1,9,village-join
+13,Goalpara West,Goalpara,42.7,37.6,0.9,1.1,0.2,0.0,0.0,17.5,9,village-join
+14,Goalpara East,Goalpara,60.4,23.8,3.0,1.6,0.4,0.0,0.0,10.8,9,village-join
+15,Dudhnai,Goalpara,50.0,17.2,12.0,1.0,0.7,0.0,0.0,19.1,9,village-join
+16,Abhayapuri,Bongaigaon,48.1,39.8,7.8,1.4,0.4,0.0,0.0,2.3,9,village-join
+17,Srijangram,Bongaigaon,54.4,41.2,1.6,0.6,0.1,0.0,0.0,2.2,9,village-join
+18,Bongaigaon,Bongaigaon,38.9,35.8,9.4,10.2,1.2,0.0,0.0,4.5,9,village-join
+19,Sidli Chirang,Chirang,24.7,23.7,34.9,2.6,3.3,0.0,0.0,10.7,9,village-join
+20,Bijni,Chirang,29.9,44.5,20.7,1.8,1.0,0.0,0.0,2.1,9,village-join
+21,Bhowanipur-Sorbhog,Barpeta,45.2,42.3,10.0,1.6,0.4,0.0,0.0,0.5,9,village-join
+22,Mandia,Barpeta,20.1,79.7,0.0,0.1,0.0,0.0,0.0,0.1,9,village-join
+23,Chenga,Barpeta,26.5,73.3,0.1,0.1,0.0,0.0,0.0,0.0,9,village-join
+24,Barpeta,Barpeta,55.8,41.8,2.3,0.1,0.0,0.0,0.0,0.0,9,village-join
+25,Pakabetbari,Barpeta,57.3,40.8,1.4,0.3,0.1,0.0,0.0,0.1,9,village-join
+26,Bajali,Barpeta,71.0,16.7,11.5,0.6,0.0,0.0,0.0,0.2,9,village-join
+27,Chamaria,Kamrup,40.6,55.7,0.5,0.2,0.3,0.0,0.1,2.7,9,village-join
+28,Boko-Chaygaon,Kamrup,54.1,24.2,5.8,0.2,1.0,0.0,0.0,14.7,9,village-join
+29,Palasbari,Kamrup,82.8,7.3,1.8,2.0,0.3,0.0,1.1,4.7,9,village-join
+30,Hajo-Sualkuchi,Kamrup,88.4,10.1,1.1,0.2,0.0,0.0,0.0,0.2,9,village-join
+31,Rangia,Kamrup,86.4,8.4,4.0,0.8,0.1,0.0,0.0,0.3,9,village-join
+32,Kamalpur,Kamrup,89.2,4.1,4.3,1.1,0.4,0.0,0.0,0.8,9,village-join
+33,Dispur,Kamrup (Metropolitan),55.3,21.7,1.7,14.9,2.2,0.1,0.4,3.6,15,"2001 Guwahati block row, no ward data"
+34,Dimoria,Kamrup (Metropolitan),48.3,25.8,2.1,4.9,4.9,0.0,8.3,5.8,12,"village-join, partial cover"
+35,New Guwahati,Kamrup (Metropolitan),55.3,21.7,1.7,14.9,2.2,0.1,0.4,3.6,15,"2001 Guwahati block row, no ward data"
+36,Guwahati Central,Kamrup (Metropolitan),55.3,21.7,1.7,14.9,2.2,0.1,0.4,3.6,15,"2001 Guwahati block row, no ward data"
+37,Jalukbari,Kamrup (Metropolitan),57.0,20.5,1.7,14.3,2.1,0.1,0.4,4.0,9,village-join
+38,Barkhetri,Nalbari,78.2,19.4,1.9,0.1,0.0,0.0,0.0,0.3,9,village-join
+39,Nalbari,Nalbari,88.3,5.5,4.3,1.5,0.1,0.0,0.0,0.2,9,village-join
+40,Tihu,Nalbari,88.3,5.0,6.2,0.4,0.0,0.0,0.0,0.2,9,village-join
+41,Manas,Baksa,41.1,40.2,14.7,2.7,0.5,0.0,0.0,0.8,9,village-join
+42,Baksa,Baksa,57.1,1.7,33.6,3.2,2.8,0.0,0.0,1.6,9,village-join
+43,Tamulpur,Baksa,44.3,15.0,25.1,3.0,4.8,0.0,0.0,7.7,9,village-join
+44,Goreswar,Baksa,49.3,17.2,21.7,2.4,3.8,0.0,0.0,5.6,9,village-join
+45,Bhergaon,Udalguri,29.8,15.2,26.7,9.8,4.4,0.0,0.0,14.0,9,village-join
+46,Udalguri,Udalguri,17.8,18.5,30.6,8.9,8.7,0.0,0.0,15.4,9,village-join
+47,Mazbat,Udalguri,18.1,36.4,15.6,11.2,5.7,0.0,0.0,13.1,9,village-join
+48,Tangla,Udalguri,41.7,22.0,14.9,9.3,2.9,0.0,0.0,9.2,9,village-join
+49,Sipajhar,Darrang,90.2,4.8,3.0,0.6,0.7,0.0,0.0,0.6,9,village-join
+50,Mangaldai,Darrang,56.5,37.4,2.9,2.0,0.3,0.0,0.0,0.8,9,village-join
+51,Dalgaon,Darrang,25.9,65.2,4.7,1.9,0.3,0.0,0.0,2.0,9,village-join
+52,Jagiroad,Morigaon,52.9,38.5,1.7,3.0,1.1,0.0,0.4,2.3,9,village-join
+53,Laharighat,Morigaon,66.2,29.1,2.0,2.3,0.1,0.0,0.1,0.3,9,village-join
+54,Morigaon,Morigaon,79.2,16.9,1.0,2.0,0.1,0.0,0.0,0.7,9,village-join
+55,Dhing,Nagaon,76.1,22.6,0.8,0.3,0.1,0.0,0.0,0.2,9,village-join
+56,Rupahihat,Nagaon,74.2,24.6,0.5,0.4,0.0,0.0,0.1,0.2,9,village-join
+57,Kaliabor,Nagaon,66.3,19.6,1.0,4.1,1.9,0.0,2.0,5.1,9,village-join
+58,Samaguri,Nagaon,74.6,19.4,0.6,3.3,0.1,0.0,0.4,1.6,9,village-join
+59,Barhampur,Nagaon,64.7,26.9,0.8,2.9,0.3,0.0,1.0,3.4,9,village-join
+60,Nagaon-Batadraba,Nagaon,72.2,20.2,0.2,6.1,0.2,0.0,0.2,0.9,9,village-join
+61,Raha,Nagaon,76.5,18.2,0.5,1.2,0.3,0.0,0.9,2.5,9,village-join
+62,Binnakandi,Nagaon,38.7,49.2,0.5,6.0,0.5,0.0,0.8,4.3,9,village-join
+63,Hojai,Nagaon,36.9,50.5,0.6,6.6,0.5,0.0,0.9,4.0,9,village-join
+64,Lumding,Nagaon,29.4,57.7,0.7,6.2,1.1,0.0,0.8,4.2,9,village-join
+65,Dhekiajuli,Sonitpur,20.6,27.5,10.9,16.7,6.4,0.3,0.0,17.6,9,village-join
+66,Barchalla,Sonitpur,32.6,25.9,9.1,12.3,5.6,0.3,0.0,14.2,9,village-join
+67,Tezpur,Sonitpur,57.9,21.6,0.6,12.4,3.1,0.1,0.1,4.4,9,village-join
+68,Rangapara,Sonitpur,29.0,17.0,10.1,16.3,7.4,1.6,0.0,18.5,9,village-join
+69,Naduar,Sonitpur,48.7,14.5,5.8,6.3,14.5,1.7,0.5,8.1,9,village-join
+70,Biswanath,Sonitpur,26.4,17.6,3.7,21.9,8.1,0.3,3.6,18.4,9,village-join
+71,Behali,Sonitpur,24.5,13.4,5.1,20.0,10.9,2.8,2.9,20.4,9,village-join
+72,Gohpur,Sonitpur,38.4,5.7,12.8,7.3,7.6,16.0,0.8,11.4,9,village-join
+73,Bihpuria,Lakhimpur,66.8,12.0,1.0,3.3,3.0,7.0,0.2,6.7,9,village-join
+74,Rongonadi,Lakhimpur,39.6,33.4,0.2,6.2,3.5,7.7,0.1,9.3,9,village-join
+75,Nowboicha,Lakhimpur,51.2,18.8,0.4,5.6,2.2,15.4,0.0,6.4,9,village-join
+76,Lakhimpur,Lakhimpur,53.8,9.1,1.6,6.2,3.0,19.6,0.0,6.6,9,village-join
+77,Dhakuakhana,Lakhimpur,55.2,2.7,0.6,1.9,2.4,34.3,0.0,2.9,9,village-join
+78,Dhemaji,Dhemaji,57.9,5.9,6.2,1.7,3.6,21.6,0.0,2.9,9,village-join
+79,Sissibargaon,Dhemaji,43.3,15.6,2.5,3.3,5.3,27.9,0.0,2.1,9,village-join
+80,Jonai,Dhemaji,22.7,9.8,12.4,3.1,7.0,42.5,0.0,2.6,9,village-join
+81,Sadiya,Tinsukia,64.3,2.5,0.3,8.3,13.8,5.6,0.0,5.1,9,village-join
+82,Doomdooma,Tinsukia,68.5,5.7,0.0,14.8,3.0,0.2,0.0,7.9,9,village-join
+83,Margherita,Tinsukia,33.7,14.9,0.1,14.8,13.1,0.6,0.0,22.8,9,village-join
+84,Digboi,Tinsukia,42.3,14.3,0.1,13.6,9.8,0.6,0.0,19.4,9,village-join
+85,Makum,Tinsukia,37.5,21.4,0.0,25.5,2.2,0.4,0.0,12.8,9,village-join
+86,Tinsukia,Tinsukia,58.4,7.8,0.0,12.8,2.9,0.6,0.0,17.5,9,village-join
+87,Chabua-Lahowal,Dibrugarh,77.3,3.3,0.1,8.6,0.9,0.6,0.0,9.4,9,village-join
+88,Dibrugrah,Dibrugarh,56.8,19.1,0.1,19.9,1.4,0.4,0.0,2.3,9,village-join
+89,Khowang,Dibrugarh,88.0,1.5,0.0,2.5,1.7,2.2,0.0,4.0,9,village-join
+90,Duliajan,Dibrugarh,68.2,8.4,0.1,12.0,4.5,0.1,0.0,6.8,9,village-join
+91,Tingkhong,Dibrugarh,84.9,2.4,0.0,3.7,2.8,0.3,0.0,5.9,9,village-join
+92,Naharkatia,Dibrugarh,68.5,7.5,0.0,9.6,2.7,0.0,0.0,11.6,9,village-join
+93,Sonari,Charaideo,67.8,8.0,0.1,5.5,1.9,0.1,0.0,16.7,9,village-join
+94,Mahmora,Charaideo,75.1,4.9,0.0,4.1,1.3,1.2,0.0,13.4,9,village-join
+95,Demow,Sibsagar,87.9,1.3,0.0,1.4,1.0,5.0,0.0,3.4,9,village-join
+96,Sibsagar,Sibsagar,88.7,2.4,0.0,3.9,0.3,2.4,0.0,2.2,9,village-join
+97,Nazira,Sibsagar,89.9,2.6,0.0,2.6,0.7,0.6,0.0,3.5,9,village-join
+98,Majuli,Majuli,59.3,2.2,0.1,1.5,0.6,34.8,0.0,1.6,9,village-join
+99,Teok,Jorhat,85.3,2.4,0.0,3.8,0.5,4.9,0.0,3.0,9,village-join
+100,Jorhat,Jorhat,79.1,8.2,0.0,8.4,0.4,1.3,0.0,2.4,9,village-join
+101,Mariani,Jorhat,89.2,4.2,0.0,2.6,0.3,1.5,0.0,2.2,9,village-join
+102,Titabor,Jorhat,88.3,4.1,0.1,3.0,0.4,1.0,0.0,3.1,9,village-join
+103,Golaghat,Golaghat,83.4,4.7,1.9,5.2,1.1,0.6,0.1,3.0,12,"village-join, partial cover"
+104,Dergaon,Golaghat,86.6,2.1,0.6,2.5,0.9,4.9,0.0,2.3,9,village-join
+105,Bokakhat,Golaghat,84.9,2.9,0.5,2.8,1.6,4.2,0.2,2.8,9,village-join
+106,Khumtai,Golaghat,85.5,3.3,1.7,2.9,1.2,2.1,0.1,3.2,9,village-join
+107,Sarupathar,Golaghat,52.6,14.3,4.2,6.3,6.2,1.2,0.1,15.0,12,"village-join, partial cover"
+108,Bokajan,Karbi Anglong,10.1,11.8,5.0,10.4,5.8,0.1,41.8,15.1,15,2001 district row (Karbi Anglong)
+109,Howarghat,Karbi Anglong,10.1,11.8,5.0,10.4,5.8,0.1,41.8,15.1,15,2001 district row (Karbi Anglong)
+110,Diphu,Karbi Anglong,10.1,11.8,5.0,10.4,5.8,0.1,41.8,15.1,15,2001 district row (Karbi Anglong)
+111,Rongkhang,West Karbi Anglong,10.1,11.8,5.0,10.4,5.8,0.1,41.8,15.1,15,2001 district row (Karbi Anglong)
+112,Amri,West Karbi Anglong,10.1,11.8,5.0,10.4,5.8,0.1,41.8,15.1,15,2001 district row (Karbi Anglong)
+113,Haflong,Dima Hasao,2.9,14.5,0.9,4.6,6.6,0.0,4.7,65.6,15,2001 district row (North Cachar Hills)
+114,Lakhipur,Cachar,1.4,51.3,0.1,15.7,0.5,0.0,0.0,31.1,9,village-join
+115,Udharbond,Cachar,1.3,66.8,0.0,20.0,0.2,0.0,0.0,11.8,9,village-join
+116,Katigorah,Cachar,0.4,90.4,0.0,4.0,0.1,0.0,0.4,4.7,9,village-join
+117,Barkhola,Cachar,0.4,74.8,0.0,15.1,0.3,0.0,0.1,9.2,9,village-join
+118,Silchar,Cachar,0.6,84.0,0.0,9.3,0.5,0.0,0.0,5.6,9,village-join
+119,Sonai,Cachar,0.5,70.7,0.1,10.9,0.2,0.0,0.0,17.6,9,village-join
+120,Dholai,Cachar,0.4,73.6,0.1,11.9,0.2,0.0,0.0,13.8,9,village-join
+121,Hailakandi,Hailakandi,0.3,80.5,0.0,11.0,0.1,0.0,0.0,8.1,9,village-join
+122,Algapur-Katlicherra,Hailakandi,0.3,85.0,0.0,9.2,0.1,0.0,0.0,5.4,9,village-join
+123,Karimganj North,Karimganj,0.8,96.5,0.0,1.6,0.1,0.0,0.0,1.0,9,village-join
+124,Karimganj South,Karimganj,0.2,90.4,0.0,4.7,0.0,0.0,0.0,4.7,9,village-join
+125,Patharkandi,Karimganj,0.2,69.0,0.0,15.6,0.1,0.0,0.0,15.1,9,village-join
+126,Ram Krishana Nagar,Karimganj,0.4,77.5,0.0,14.6,0.1,0.0,0.0,7.4,9,village-join
