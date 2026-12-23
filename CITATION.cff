@@ -5,7 +5,9 @@ type: software
 version: 0.1.0
 date-released: 2026-12-23
 authors:
-  - alias: "zshan1856"
+  - family-names: "Hasan"
+    given-names: "Zeeshan"
+    alias: "zshan1856"
 repository-code: "https://github.com/zshan1856/assam-delimitation-evidence"
 license: MIT
 abstract: "Open pilot comparing Assam's 2023 constituencies with the 2001 census: seat sizes, the Commission's stated rules, and estimated community shares. Indicators and evidence, not a verdict."

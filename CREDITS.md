@@ -23,7 +23,7 @@ what we changed is in `data/geo/ATTRIBUTION.md` and `docs/METHODS.md`.
 Python, pandas, Shapely, pyshp, pyproj, openpyxl, xlrd, Poppler and qpdf (PDF handling), Tesseract OCR, Playwright (page checks).
 
 ## How this was built
-Written by Zee with analysis, code and documentation assistance from Claude (Anthropic). Method and results are documented so
+Written by Zeeshan Hasan (@zshan1856) with analysis, code and documentation assistance from Claude (Anthropic). Method and results are documented so
 that they can be checked and corrected by others. Reviewers and corrections are welcome.
 
 ## Want different credit wording, or removal?
