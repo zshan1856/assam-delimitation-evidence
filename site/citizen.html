@@ -63,80 +63,94 @@ svg#map path{vector-effect:non-scaling-stroke}
 a{color:var(--accent)} footer{font-size:13px;color:var(--muted);margin-top:18px}
 footer p{max-width:90ch}
 .empty{color:var(--muted)}
+.langbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:13px;color:var(--muted);margin-bottom:6px}
+.langbar select{padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+details.units summary{cursor:pointer;font-weight:600}
+details.units table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+details.units th,details.units td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left}
+details.units td.n,details.units th.n{text-align:right;font-variant-numeric:tabular-nums}
+details.units tr.par td{background:var(--chip);font-weight:600}
+details.units .scroll{max-height:320px;overflow:auto}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <p class="tag">Assam pilot · open evidence project</p>
-  <h1>How did Assam's seats change?</h1>
-  <p>Pick a seat on the map, or search by name. You get its size against its district, who lives there (estimates), and which old seats it was carved from. This shows indicators and evidence. It does not give a verdict.</p>
+  <div class="langbar"><label for="lang" data-i18n="langlabel">Language</label> <select id="lang" aria-label="Language"></select> <a id="transnote" href="https://github.com/zshan1856/assam-delimitation-evidence/issues/1" data-i18n="transnote" hidden></a></div>
+  <p class="tag" data-i18n="tag">Assam pilot · open evidence project</p>
+  <h1 data-i18n="title">How did Assam's seats change?</h1>
+  <p data-i18n="intro">Pick a seat on the map, or search by name.</p>
 </header>
 
 <div class="grid">
 <section class="card" aria-label="Map">
   <div class="controls">
-    <div class="grow"><label for="q">Find a seat</label><input id="q" list="seatlist" placeholder="Type a seat name or number" autocomplete="off"><datalist id="seatlist"></datalist></div>
-    <div class="grow"><label for="layer">Colour the map by</label>
+    <div class="grow"><label for="q" data-i18n="find">Find a seat</label><input id="q" list="seatlist" data-i18n-ph="findph" autocomplete="off"><datalist id="seatlist"></datalist></div>
+    <div class="grow"><label for="layer" data-i18n="colour">Colour the map by</label>
       <select id="layer">
-        <optgroup label="Counted (2001 census and Commission papers)">
-          <option value="gap">Seat size against its district's average</option>
-          <option value="st">Scheduled Tribe share</option>
-          <option value="sc">Scheduled Caste share</option>
+        <optgroup data-i18n-label="og_counted">
+          <option value="gap" data-i18n="l_gap"></option>
+          <option value="st" data-i18n="l_st"></option>
+          <option value="sc" data-i18n="l_sc"></option>
         </optgroup>
-        <optgroup label="Estimated, religion (2001 base)">
-          <option value="muslim">Muslim share</option>
-          <option value="hindu">Hindu share</option>
-          <option value="christian">Christian share</option>
+        <optgroup data-i18n-label="og_rel">
+          <option value="muslim" data-i18n="l_muslim"></option>
+          <option value="hindu" data-i18n="l_hindu"></option>
+          <option value="christian" data-i18n="l_christian"></option>
         </optgroup>
-        <optgroup label="Estimated, mother tongue (2001 base)">
-          <option value="assamese">Assamese speakers</option>
-          <option value="bengali">Bengali speakers</option>
-          <option value="bodo">Bodo speakers</option>
-          <option value="hindi">Hindi speakers</option>
+        <optgroup data-i18n-label="og_lang">
+          <option value="assamese" data-i18n="l_assamese"></option>
+          <option value="bengali" data-i18n="l_bengali"></option>
+          <option value="bodo" data-i18n="l_bodo"></option>
+          <option value="hindi" data-i18n="l_hindi"></option>
         </optgroup>
       </select></div>
   </div>
   <div class="mapbox" id="mapbox">
-    <svg id="map" viewBox="0 0 1000 677" role="img" aria-label="Map of Assam's 126 assembly seats">
+    <svg id="map" viewBox="0 0 1000 677" role="img" data-i18n-aria="maplabel">
       <g id="acs"></g><g id="pcl" fill="none" pointer-events="none"></g><g id="oldl" fill="none" pointer-events="none"></g><g id="selg" fill="none" pointer-events="none"></g>
     </svg>
-    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset" aria-label="Reset view" style="font-size:13px">Reset</button></div>
+    <div class="zoom"><button id="zin" data-i18n-aria="zin">+</button><button id="zout" data-i18n-aria="zout">&minus;</button><button id="zreset" data-i18n-aria="zreset" data-i18n="zreset" style="font-size:13px">Reset</button></div>
     <div id="tip" role="tooltip"></div>
   </div>
   <div class="legend" id="legend"></div>
-  <label class="chk"><input type="checkbox" id="oldshow"> Show the pre-2023 boundaries (dashed orange)</label>
-  <label class="chk"><input type="checkbox" id="pcshow"> Outline the 14 Lok Sabha seats</label>
-  <p class="note">Scroll or pinch to zoom, drag to move. Pre-2023 outlines come from DataMeet and are rough: they can sit a little off the real lines.</p>
+  <label class="chk"><input type="checkbox" id="oldshow"> <span data-i18n="oldshow"></span></label>
+  <label class="chk"><input type="checkbox" id="pcshow"> <span data-i18n="pcshow"></span></label>
+  <p class="note" data-i18n="mapnote"></p>
 </section>
 
-<section class="card" id="panel" aria-live="polite" aria-label="Seat details"><p class="empty">Select a seat on the map to see its details.</p></section>
+<section class="card" id="panel" aria-live="polite" aria-label="Seat details"><p class="empty" data-i18n="empty"></p></section>
 </div>
 
 <footer>
-  <p><b>Reading this honestly.</b> "Counted" numbers come straight from the Election Commission's 2023 papers and the 2001 census. "Estimate" numbers are modelled from village maps and census tables, with the error margin shown. Mother tongue is the language a person spoke first as a child. It is not ethnicity or religion. A seat being far from its district's average, or an area changing hands, is a fact worth asking about, not proof of intent.</p>
-  <p>Data and method: <a href="https://github.com/zshan1856/assam-delimitation-evidence">github.com/zshan1856/assam-delimitation-evidence</a>. Credits: Election Commission of India (orders and papers); Office of the Registrar General, Census of India; NASA SEDAC / CIESIN village data (Meiyappan et al. 2018); DataMeet (CC BY 2.5 India) for pre-2023 outlines. Full numbers for each seat: <a id="full" href="index.html">the detailed explorer</a>.</p>
+  <p id="foot1"></p>
+  <p><span data-i18n="foot2a"></span> <a href="https://github.com/zshan1856/assam-delimitation-evidence">github.com/zshan1856/assam-delimitation-evidence</a>. <span data-i18n="foot2b"></span> <a id="full" href="index.html" data-i18n="foot2c"></a>.</p>
 </footer>
 </div>
 
+<script src="i18n.js"></script>
 <script>
 (function(){
 var NS="http://www.w3.org/2000/svg";
 var $=function(i){return document.getElementById(i)};
-var D, bySeat={}, oldEls=[], newEls={}, cur=null, layer="gap";
+var D, bySeat={}, oldEls=[], newEls={}, cur=null, layer="gap", units=null, LANG="en";
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(n){return Number(n).toLocaleString("en-IN")}
+function t(k,p){var s=(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k; if(p){s=s.replace(/\{(\w+)\}/g,function(m,n){return p[n]!==undefined?p[n]:m})} return s}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"))});
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.setAttribute("placeholder",t(el.getAttribute("data-i18n-ph")))});
+  document.querySelectorAll("[data-i18n-label]").forEach(function(el){el.setAttribute("label",t(el.getAttribute("data-i18n-label")))});
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria")))});
+  $("foot1").innerHTML=t("foot1"); $("transnote").hidden=(LANG==="en"); document.title=t("title");
+}
 var LAYERS={
-  gap:{t:"Seat size against its district's average",f:function(s){return s.dev_dist*100},div:20,u:"%",sign:1,kind:"cnt",fm:function(v){return (v>0?"+":"")+v.toFixed(1)+"%"}},
-  st:{t:"Scheduled Tribe share of people",f:function(s){return 100*s.st/s.pop},kind:"cnt"},
-  sc:{t:"Scheduled Caste share of people",f:function(s){return 100*s.sc/s.pop},kind:"cnt"},
-  hindu:{t:"Hindu share",f:function(s){return s.rel[0]},kind:"est",b:function(s){return s.rband}},
-  muslim:{t:"Muslim share",f:function(s){return s.rel[1]},kind:"est",b:function(s){return s.rband}},
-  christian:{t:"Christian share",f:function(s){return s.rel[2]},kind:"est",b:function(s){return s.rband}},
-  assamese:{t:"Assamese speakers",f:function(s){return s.lang[0]},kind:"est",b:function(s){return s.lband}},
-  bengali:{t:"Bengali speakers",f:function(s){return s.lang[1]},kind:"est",b:function(s){return s.lband}},
-  bodo:{t:"Bodo speakers",f:function(s){return s.lang[2]},kind:"est",b:function(s){return s.lband}},
-  hindi:{t:"Hindi speakers",f:function(s){return s.lang[3]},kind:"est",b:function(s){return s.lband}}
+  gap:{f:function(s){return s.dev_dist*100},div:20,kind:"cnt",fm:function(v){return (v>0?"+":"")+v.toFixed(1)+"%"}},
+  st:{f:function(s){return 100*s.st/s.pop},kind:"cnt"},
+  sc:{f:function(s){return 100*s.sc/s.pop},kind:"cnt"},
+  hindu:{f:function(s){return s.rel[0]},kind:"est"}, muslim:{f:function(s){return s.rel[1]},kind:"est"}, christian:{f:function(s){return s.rel[2]},kind:"est"},
+  assamese:{f:function(s){return s.lang[0]},kind:"est"}, bengali:{f:function(s){return s.lang[1]},kind:"est"}, bodo:{f:function(s){return s.lang[2]},kind:"est"}, hindi:{f:function(s){return s.lang[3]},kind:"est"}
 };
 function hex(c){return [1,3,5].map(function(i){return parseInt(c.substr(i,2),16)})}
 function mix(a,b,t){a=hex(a);b=hex(b);return "rgb("+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(",")+")"}
@@ -144,15 +158,15 @@ var dark=window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches;
 var LO=dark?"#26313a":"#eef2f4", HI=dark?"#58b4bc":"#0f5c63", NEG=dark?"#5b95d6":"#2f6db0", POS=dark?"#e4803a":"#c4570f", MID=dark?"#2c333b":"#e9ebed";
 function domain(L){ if(L.div) return L.div; var m=0; D.seats.forEach(function(s){m=Math.max(m,L.f(s))}); return Math.min(100,Math.max(10,Math.ceil(m/10)*10)); }
 function colour(L,v,dm){
-  if(L.div){ var t=Math.max(-1,Math.min(1,v/dm)); return t<0?mix(MID,NEG,-t):mix(MID,POS,t); }
+  if(L.div){ var tt=Math.max(-1,Math.min(1,v/dm)); return tt<0?mix(MID,NEG,-tt):mix(MID,POS,tt); }
   return mix(LO,HI,Math.max(0,Math.min(1,v/dm)));
 }
 function paint(){
   var L=LAYERS[layer], dm=domain(L);
   D.seats.forEach(function(s){ newEls[s.no].setAttribute("fill",colour(L,L.f(s),dm)); });
-  var lg=$("legend"), lo=L.div?"-"+dm+"%":"0%", hi=L.div?"+"+dm+"%":dm+"%";
+  var lo=L.div?"-"+dm+"%":"0%", hi=L.div?"+"+dm+"%":dm+"%";
   var grad=L.div?"linear-gradient(90deg,"+NEG+","+MID+","+POS+")":"linear-gradient(90deg,"+LO+","+HI+")";
-  lg.innerHTML='<span class="chip '+L.kind+'">'+(L.kind==="est"?"Estimate":"Counted")+'</span><b style="color:var(--ink)">'+esc(L.t)+'</b><span>'+lo+'</span><span class="ramp" style="background:'+grad+'"></span><span>'+hi+'</span>'+(L.div?'<span>(below district average ← → above)</span>':'');
+  $("legend").innerHTML='<span class="chip '+L.kind+'">'+t(L.kind==="est"?"c_est":"c_cnt")+'</span><b style="color:var(--ink)">'+esc(t("l_"+layer))+'</b><span>'+lo+'</span><span class="ramp" style="background:'+grad+'"></span><span>'+hi+'</span>'+(L.div?'<span>'+esc(t("lg_below"))+'</span>':'');
 }
 // ---- map building
 function build(){
@@ -171,11 +185,11 @@ function build(){
   var dl=$("seatlist"); D.seats.slice().sort(function(a,b){return a.no-b.no}).forEach(function(s){var o=document.createElement("option");o.value=s.name+" ("+s.no+")";dl.appendChild(o)});
 }
 function tip(e,s){
-  var t=$("tip"), L=LAYERS[layer], v=L.f(s), r=$("mapbox").getBoundingClientRect();
-  t.textContent=s.name+" · "+(L.fm?L.fm(v):v.toFixed(0)+"%"); t.style.display="block";
-  t.style.left=Math.min(r.width-t.offsetWidth-6,e.clientX-r.left+12)+"px"; t.style.top=Math.max(4,e.clientY-r.top-30)+"px";
+  var tp=$("tip"), L=LAYERS[layer], v=L.f(s), r=$("mapbox").getBoundingClientRect();
+  tp.textContent=s.name+" · "+(L.fm?L.fm(v):v.toFixed(0)+"%"); tp.style.display="block";
+  tp.style.left=Math.min(r.width-tp.offsetWidth-6,e.clientX-r.left+12)+"px"; tp.style.top=Math.max(4,e.clientY-r.top-30)+"px";
 }
-function tipAt(s){ var t=$("tip"); t.style.display="none"; }
+function tipAt(s){ $("tip").style.display="none"; }
 // ---- zoom and pan
 var VB={x:0,y:0,w:1000,h:677}, FULL=null, svg;
 function setVB(){svg.setAttribute("viewBox",VB.x+" "+VB.y+" "+VB.w+" "+VB.h)}
@@ -222,47 +236,70 @@ function sampleFrom(no){
   return out;
 }
 // ---- panel
-var RELC=["#c4570f","#0f5c63","#7a4fa0","#8a949e"], RELN=["Hindu","Muslim","Christian","Other"];
-var LANC=["#0f5c63","#c4570f","#7a4fa0","#2f6db0","#8a6d1f","#2e8b57","#a8325e","#8a949e"], LANN=["Assamese","Bengali","Bodo","Hindi","Nepali","Mishing","Karbi","All other"];
-function stack(vals,cols,names){
-  var h='<div class="stack" role="img" aria-label="'+names.map(function(n,i){return n+" "+vals[i].toFixed(0)+"%"}).join(", ")+'">';
-  vals.forEach(function(v,i){h+='<i style="width:'+v+'%;background:'+cols[i]+'" title="'+names[i]+' '+v.toFixed(0)+'%"></i>'});
+var RELC=["#c4570f","#0f5c63","#7a4fa0","#8a949e"], RELK=["r_hindu","r_muslim","r_christian","r_other"];
+var LANC=["#0f5c63","#c4570f","#7a4fa0","#2f6db0","#8a6d1f","#2e8b57","#a8325e","#8a949e"], LANK=["n_assamese","n_bengali","n_bodo","n_hindi","n_nepali","n_mishing","n_karbi","n_other"];
+function stack(vals,cols,keys){
+  var names=keys.map(function(k){return t(k)});
+  var h='<div class="stack" role="img" aria-label="'+esc(names.map(function(n,i){return n+" "+vals[i].toFixed(0)+"%"}).join(", "))+'">';
+  vals.forEach(function(v,i){h+='<i style="width:'+v+'%;background:'+cols[i]+'" title="'+esc(names[i])+' '+v.toFixed(0)+'%"></i>'});
   h+='</div><div class="keys">';
-  vals.forEach(function(v,i){ if(v>=1) h+='<span style="--c:'+cols[i]+'">'+names[i]+' <b class="num">'+v.toFixed(0)+'%</b></span>' });
+  vals.forEach(function(v,i){ if(v>=1) h+='<span style="--c:'+cols[i]+'">'+esc(names[i])+' <b class="num">'+v.toFixed(0)+'%</b></span>' });
   return h+'</div>';
 }
+function sg(v){return (v>=0?"+":"")+v.toFixed(1)}
 function select(no,fromSearch,pt){
   cur=no; var s=bySeat[no], g=$("selg"); g.innerHTML="";
   var p=document.createElementNS(NS,"path"); p.setAttribute("d",s.d); p.setAttribute("stroke",dark?"#fff":"#16202b"); p.setAttribute("stroke-width","3"); g.appendChild(p);
   if(fromSearch||!pt) zoomToSeat(no);
-  var pc=D.pcs.filter(function(c){return c.no===s.pc})[0];
-  var pct=s.dev_dist*100, pos=Math.max(0,Math.min(100,50+pct*2.5)); // gauge: -20%..+20% across 0..100
-  var h='<h2>'+esc(s.name)+(s.res?' <span class="chip">'+s.res+' reserved</span>':'')+'</h2><p class="sub">Seat '+s.no+' · '+esc(s.district)+' district · '+(pc?esc(pc.name)+' Lok Sabha seat':'')+'</p>';
-  h+='<div class="row"><h3>Size <span class="chip cnt">Counted</span></h3><div><span class="big num">'+fmt(s.pop)+'</span> people <span style="color:var(--muted)">(2001 census)</span></div>'
-   +'<p style="margin:6px 0 0">'+(Math.abs(pct)<0.05?'Right at':'<b>'+Math.abs(pct).toFixed(1)+'% '+(pct>0?'above':'below')+'</b>')+' the average seat in '+esc(s.district)+' ('+fmt(s.dist_avg)+'). The Commission\'s own rule allows up to 10% either way.'+(Math.abs(pct)>10?' <b>This seat is outside that range.</b>':'')+'</p>'
-   +'<div class="gauge" aria-hidden="true"><div class="ok"></div><div class="dot" style="left:'+pos+'%"></div></div><div class="gscale"><span>20% below</span><span>district average</span><span>20% above</span></div></div>';
-  h+='<div class="row"><h3>Scheduled Tribes and Castes <span class="chip cnt">Counted</span></h3><p style="margin:0">Scheduled Tribes <b class="num">'+(100*s.st/s.pop).toFixed(1)+'%</b> · Scheduled Castes <b class="num">'+(100*s.sc/s.pop).toFixed(1)+'%</b></p></div>';
-  h+='<div class="row"><h3>Religion <span class="chip est">Estimate, ±'+s.rband+' points</span></h3>'+stack([s.rel[0],s.rel[1],s.rel[2],s.rel[3]],RELC,RELN)+'<p class="note">2001 census base, modelled from village maps. Hill seats are rougher.</p>'+
-    '<p style="margin:8px 0 0;font-size:14px"><b>With the 2011 census mix on the same ground:</b> Hindu '+s.rel11[0].toFixed(0)+'%, Muslim '+s.rel11[1].toFixed(0)+'% ('+((s.rel11[1]-s.rel[1])>=0?"+":"")+(s.rel11[1]-s.rel[1]).toFixed(1)+' points), Christian '+s.rel11[2].toFixed(0)+'% <span class="chip est">±'+s.band11+'</span></p></div>';
-  h+='<div class="row"><h3>Mother tongue <span class="chip est">Estimate, ±'+s.lband+' points</span></h3>'+stack(s.lang,LANC,LANN)+'<p style="margin:8px 0 0;font-size:14px"><b>2011 mix on the same ground:</b> Assamese '+s.lang11[0].toFixed(0)+'% ('+((s.lang11[0]-s.lang[0])>=0?"+":"")+(s.lang11[0]-s.lang[0]).toFixed(1)+'), Bengali '+s.lang11[1].toFixed(0)+'% ('+((s.lang11[1]-s.lang[1])>=0?"+":"")+(s.lang11[1]-s.lang[1]).toFixed(1)+'), Hindi '+s.lang11[3].toFixed(0)+'% ('+((s.lang11[3]-s.lang[3])>=0?"+":"")+(s.lang11[3]-s.lang[3]).toFixed(1)+') <span class="chip est">±'+s.band11+'</span></p>'+
-    '<p class="note">The language people spoke first as children. Not ethnicity or religion. Bodo shares can be less certain than the margin suggests. The 2011 line is the 2011 mix applied to the 2001 map, not a 2011 headcount of this seat. Assamese and Bengali changes can partly reflect how the census grouped local varieties.</p></div>';
-  h+='<div class="row"><h3>Shape <span class="chip cnt">Measured</span></h3><p style="margin:0">Fills <b class="num">'+Math.round(s.hull*100)+'%</b> of its convex outline (the typical seat fills about 67%). Compactness rank <b class="num">'+s.hull_rank+'</b> of 126, where 1 is the most compact.</p><p class="note">Rivers, hills and district borders shape many seats naturally. A low score is a prompt to look at the map, not a finding.</p></div>';
-  var di=(D.dist_ind||{})[s.district]||[], GN={muslim:"Muslims",bengali_speakers:"Bengali speakers",assamese_speakers:"Assamese speakers",scheduled_tribe:"Scheduled Tribes",scheduled_caste:"Scheduled Castes"};
-  var dl=di.filter(function(x){return x.group==="muslim"||x.group==="bengali_speakers"||x.group==="assamese_speakers"||x.group==="scheduled_tribe"||x.group==="scheduled_caste"}).map(function(x){var k=+x.seats_over_half,e=+x.seats_over_half_if_even,n=+x.seats;
-    var msg=k===e?"spread about the way an even mix would be":(k>e?"gathered into "+k+" seats where they are a majority, where an even spread would give "+e:"a majority in only "+k+" of "+n+" seats, where an even spread would give "+e);
-    return '<li><span>'+GN[x.group]+' <span style="color:var(--muted)">('+Math.round(+x.district_share_pct)+'% of the district'+(x.basis==="estimate"?", est.":"")+')</span></span><span style="text-align:right;max-width:55%">'+msg+'</span></li>'}).join("");
-  if(dl) h+='<div class="row"><h3>Across '+esc(s.district)+' district\'s '+(di[0]?di[0].seats:"")+' seats</h3><ul class="from">'+dl+'</ul><p class="note">Reading aid only. Real settlement is never even, and Scheduled Tribe and Caste seats are reserved by law. It points at where to look, and says nothing about intent.</p></div>';
-  h+='<div class="row" id="fromrow"><h3>Where this area came from</h3><p class="empty" style="margin:0">Working out the old seats\u2026</p></div>';
-  h+='<p class="note" style="margin-top:14px"><a href="index.html#seat-'+s.no+'">Full numbers, units and sources for this seat</a></p>';
-  $("panel").innerHTML=h; $("full").href="index.html#seat-"+s.no;
+  renderPanel(no);
   if(history.replaceState) history.replaceState(null,"","#seat-"+s.no);
-  setTimeout(function(){
-    var from=sampleFrom(no), row=$("fromrow"); if(!row||cur!==no)return;
-    var lis=from.filter(function(f){return f.share>=0.03}).map(function(f){return '<li><span>'+(f.name?'<b>'+esc(f.name)+'</b> <span style="color:var(--muted)">('+esc(f.lok)+' Lok Sabha)</span>':'Outside the old outlines')+'</span><span class="num">~'+Math.round(f.share*100)+'%</span></li>'}).join("");
-    var same=from.length&&from[0].share>0.8&&from[0].name&&from[0].name.toLowerCase()===s.name.toLowerCase().replace(/\s*\(.*\)/,"");
-    row.innerHTML='<h3>Where this area came from <span class="chip est">Rough</span></h3><ul class="from">'+lis+'</ul><p class="note">Share of this seat\'s map area that lay in each pre-2023 seat. The old seats come from the 1976 order, drawn from DataMeet outlines that can sit a little off. Treat the percentages as a guide.'+(same?' This seat sits mostly on the old seat of the same name.':'')+'</p>';
-  },30);
   $("q").value=s.name+" ("+s.no+")";
+}
+function renderPanel(no){
+  var s=bySeat[no]; if(!s) return;
+  var pc=D.pcs.filter(function(c){return c.no===s.pc})[0], dn=esc(s.district);
+  var pct=s.dev_dist*100, pos=Math.max(0,Math.min(100,50+pct*2.5));
+  var h='<h2>'+esc(s.name)+(s.res?' <span class="chip">'+esc(t("reserved",{x:s.res}))+'</span>':'')+'</h2><p class="sub">'+esc(t("seatline",{no:s.no,district:s.district,pc:pc?pc.name:""}))+'</p>';
+  var sizeMsg=Math.abs(pct)<0.05?t("size_right",{district:dn,avg:fmt(s.dist_avg)}):t(pct>0?"size_above":"size_below",{pct:Math.abs(pct).toFixed(1),district:dn,avg:fmt(s.dist_avg)});
+  h+='<div class="row"><h3>'+t("h_size")+' <span class="chip cnt">'+t("c_cnt")+'</span></h3><div><span class="big num">'+fmt(s.pop)+'</span> '+esc(t("people"))+'</div>'
+   +'<p style="margin:6px 0 0">'+sizeMsg+' '+esc(t("rule"))+(Math.abs(pct)>10?' '+t("outside"):'')+'</p>'
+   +'<div class="gauge" aria-hidden="true"><div class="ok"></div><div class="dot" style="left:'+pos+'%"></div></div><div class="gscale"><span>'+esc(t("g_below"))+'</span><span>'+esc(t("g_avg"))+'</span><span>'+esc(t("g_above"))+'</span></div></div>';
+  h+='<div class="row"><h3>'+esc(t("h_stsc"))+' <span class="chip cnt">'+t("c_cnt")+'</span></h3><p style="margin:0">'+esc(t("st"))+' <b class="num">'+(100*s.st/s.pop).toFixed(1)+'%</b> · '+esc(t("sc"))+' <b class="num">'+(100*s.sc/s.pop).toFixed(1)+'%</b></p></div>';
+  h+='<div class="row"><h3>'+esc(t("h_rel"))+' <span class="chip est">'+esc(t("est_pts",{n:s.rband}))+'</span></h3>'+stack(s.rel,RELC,RELK)+'<p class="note">'+esc(t("rel_note"))+'</p>'
+   +'<p style="margin:8px 0 0;font-size:14px"><b>'+esc(t("rel11"))+'</b> '+esc(t("r_hindu"))+' '+s.rel11[0].toFixed(0)+'%, '+esc(t("r_muslim"))+' '+s.rel11[1].toFixed(0)+'% ('+sg(s.rel11[1]-s.rel[1])+' '+esc(t("pts"))+'), '+esc(t("r_christian"))+' '+s.rel11[2].toFixed(0)+'% <span class="chip est">±'+s.band11+'</span></p></div>';
+  h+='<div class="row"><h3>'+esc(t("h_lang"))+' <span class="chip est">'+esc(t("est_pts",{n:s.lband}))+'</span></h3>'+stack(s.lang,LANC,LANK)
+   +'<p style="margin:8px 0 0;font-size:14px"><b>'+esc(t("lang11"))+'</b> '+esc(t("n_assamese"))+' '+s.lang11[0].toFixed(0)+'% ('+sg(s.lang11[0]-s.lang[0])+'), '+esc(t("n_bengali"))+' '+s.lang11[1].toFixed(0)+'% ('+sg(s.lang11[1]-s.lang[1])+'), '+esc(t("n_hindi"))+' '+s.lang11[3].toFixed(0)+'% ('+sg(s.lang11[3]-s.lang[3])+') <span class="chip est">±'+s.band11+'</span></p>'
+   +'<p class="note">'+esc(t("lang_note"))+'</p></div>';
+  h+='<div class="row"><h3>'+esc(t("h_shape"))+' <span class="chip cnt">'+t("c_meas")+'</span></h3><p style="margin:0">'+t("shape_txt",{pct:Math.round(s.hull*100),rank:s.hull_rank})+'</p><p class="note">'+esc(t("shape_note"))+'</p></div>';
+  var di=(D.dist_ind||{})[s.district]||[];
+  var dl=di.filter(function(x){return ["muslim","bengali_speakers","assamese_speakers","scheduled_tribe","scheduled_caste"].indexOf(x.group)>=0}).map(function(x){
+    var k=+x.seats_over_half,e=+x.seats_over_half_if_even,n=+x.seats;
+    var msg=k===e?t("msg_even"):(k>e?t("msg_more",{k:k,e:e}):t("msg_less",{k:k,n:n,e:e}));
+    return '<li><span>'+esc(t("gn_"+x.group))+' <span style="color:var(--muted)">('+esc(t("of_district",{pct:Math.round(+x.district_share_pct)}))+(x.basis==="estimate"?", "+esc(t("est_short")):"")+')</span></span><span style="text-align:right;max-width:55%">'+esc(msg)+'</span></li>'}).join("");
+  if(dl) h+='<div class="row"><h3>'+esc(t("h_across",{district:s.district,n:di[0]?di[0].seats:""}))+'</h3><ul class="from">'+dl+'</ul><p class="note">'+esc(t("across_note"))+'</p></div>';
+  h+='<div class="row" id="fromrow"><h3>'+esc(t("h_from"))+'</h3><p class="empty" style="margin:0">'+esc(t("working"))+'</p></div>';
+  h+='<div class="row" id="unitsrow"></div>';
+  h+='<p class="note" style="margin-top:14px"><a href="index.html#seat-'+s.no+'">'+esc(t("full"))+'</a></p>';
+  $("panel").innerHTML=h; $("full").href="index.html#seat-"+s.no;
+  setTimeout(function(){
+    if(cur!==no) return; var from=sampleFrom(no), row=$("fromrow"); if(!row) return;
+    var lis=from.filter(function(f){return f.share>=0.03}).map(function(f){return '<li><span>'+(f.name?'<b>'+esc(f.name)+'</b> <span style="color:var(--muted)">'+esc(t("from_lok",{lok:f.lok}))+'</span>':esc(t("from_out")))+'</span><span class="num">~'+Math.round(f.share*100)+'%</span></li>'}).join("");
+    var same=from.length&&from[0].share>0.8&&from[0].name&&from[0].name.toLowerCase()===s.name.toLowerCase().replace(/\s*\(.*\)/,"");
+    row.innerHTML='<h3>'+esc(t("h_from"))+' <span class="chip est">'+t("c_rough")+'</span></h3><ul class="from">'+lis+'</ul><p class="note">'+esc(t("from_note"))+(same?' '+esc(t("same_name")):'')+'</p>';
+  },30);
+  loadUnits(no);
+}
+function loadUnits(no){
+  function show(){
+    var row=$("unitsrow"); if(!row||cur!==no||!units||!units[String(no)]) return;
+    var groups=units[String(no)], n=0, tot=0, body='';
+    groups.forEach(function(g){
+      if(g[0]) body+='<tr class="par"><td colspan="4">'+esc(g[0])+'</td></tr>'; else if(groups.length>1) body+='<tr class="par"><td colspan="4">'+esc(t("u_whole"))+'</td></tr>';
+      g[1].forEach(function(u){n++;tot+=u[1];body+='<tr><td>'+esc(u[0])+'</td><td class="n">'+fmt(u[1])+'</td><td class="n">'+fmt(u[2])+'</td><td class="n">'+fmt(u[3])+'</td></tr>'});
+    });
+    row.innerHTML='<details class="units"><summary>'+esc(t("h_units"))+' <span class="chip cnt">'+t("c_cnt")+'</span> <span style="font-weight:400;color:var(--muted)">· '+esc(t("units_sum",{n:fmt(n),pop:fmt(tot)}))+'</span></summary><div class="scroll"><table><thead><tr><th>'+esc(t("u_unit"))+'</th><th class="n">'+esc(t("u_people"))+'</th><th class="n">'+esc(t("u_sc"))+'</th><th class="n">'+esc(t("u_st"))+'</th></tr></thead><tbody>'+body+'</tbody></table></div><p class="note">'+esc(t("units_note"))+'</p></details>';
+  }
+  if(units) show(); else fetch("units.json").then(function(r){return r.json()}).then(function(u){units=u;show()}).catch(function(){});
 }
 // ---- controls
 function findSeat(v){
@@ -276,6 +313,11 @@ function findSeat(v){
 function lev(a,b){var m=[],i,j; for(i=0;i<=a.length;i++){m[i]=[i]} for(j=1;j<=b.length;j++){m[0][j]=j}
   for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++){m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1))} return m[a.length][b.length]}
 function init(){
+  var sel=$("lang"); Object.keys(I18N).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=I18N[k]._name;sel.appendChild(o)});
+  var q=/[?&]lang=(\w+)/.exec(location.search), saved=null; try{saved=localStorage.getItem("ade_lang")}catch(e){}
+  LANG=(q&&I18N[q[1]])?q[1]:(saved&&I18N[saved]?saved:((navigator.language||"en").slice(0,2)==="hi"&&I18N.hi?"hi":"en")); sel.value=LANG;
+  sel.onchange=function(){LANG=this.value;try{localStorage.setItem("ade_lang",LANG)}catch(e){} applyLang();paint();if(cur)renderPanel(cur)};
+  applyLang();
   build(); wire(); paint();
   oldEls.forEach(function(o){o.bb=o.p.getBBox()});
   $("layer").onchange=function(){layer=this.value;paint()};
@@ -286,7 +328,7 @@ function init(){
   var m=/^#seat-(\d+)$/.exec(location.hash); if(m&&bySeat[+m[1]]) select(+m[1],true);
   window.addEventListener("hashchange",function(){var m=/^#seat-(\d+)$/.exec(location.hash);if(m&&bySeat[+m[1]]&&+m[1]!==cur)select(+m[1],true)});
 }
-fetch("citizen_data.json").then(function(r){return r.json()}).then(function(d){D=d;init()}).catch(function(e){$("panel").innerHTML='<p>Could not load the map data. Serve this folder with a web server (python3 -m http.server) and open it again.</p>'});
+fetch("citizen_data.json").then(function(r){return r.json()}).then(function(d){D=d;init()}).catch(function(e){$("panel").innerHTML='<p>'+esc(t("loaderr"))+'</p>'});
 })();
 </script>
 </body>
