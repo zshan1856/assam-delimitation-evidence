@@ -1,0 +1,5 @@
+seats.json
+*.shp
+*.dbf
+*.geojson
+*.pdf

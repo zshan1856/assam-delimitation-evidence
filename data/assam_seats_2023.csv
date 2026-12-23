@@ -1,0 +1,127 @@
+seat_no,seat_name,reserved,district,lok_sabha_no,lok_sabha_name,pop_2001,sc_2001,st_2001,district_avg_per_seat,gap_from_district_avg,gap_from_state_avg,EST_muslim_pct,EST_hindu_pct,EST_christian_pct,EST_other_pct,EST_error_band_points,EST_method,EST_village_map_coverage
+1,Gossaigaon,,Kokrajhar,1,Kokrajhar,156068,3455,44991,168649,-0.0746,-0.2623,21.9,55.3,22.7,0.1,9,village-join,0.874
+2,Dotma,ST,Kokrajhar,1,Kokrajhar,153453,2427,69661,168649,-0.0901,-0.2746,22.1,63.3,14.5,0.2,9,village-join,1.13
+3,Kokrajhar,ST,Kokrajhar,1,Kokrajhar,168872,4650,78522,168649,0.0013,-0.2017,13.0,81.3,5.1,0.6,9,village-join,0.934
+4,Baokhungri,,Kokrajhar,1,Kokrajhar,179205,10444,49611,168649,0.0626,-0.1529,28.2,64.8,6.7,0.3,9,village-join,1.076
+5,Parbatjhora,,Kokrajhar,1,Kokrajhar,185645,4269,22845,168649,0.1008,-0.1225,56.1,38.2,5.6,0.1,9,village-join,0.916
+6,Golakganj,,Dhubri,2,Dhubri,220303,15616,464,252000,-0.1258,0.0414,49.6,48.3,1.9,0.2,9,village-join,0.935
+7,Gauripur,,Dhubri,2,Dhubri,306315,11513,32,252000,0.2155,0.4479,68.7,28.1,3.1,0.1,9,village-join,1.033
+8,Dhubri,,Dhubri,2,Dhubri,249588,12599,330,252000,-0.0096,0.1798,69.2,29.5,0.8,0.4,9,village-join,0.988
+9,Birsing Jarua,,Dhubri,2,Dhubri,283391,1215,275,252000,0.1246,0.3396,88.1,11.1,0.8,0.1,9,village-join,1.033
+10,Bilasipara,,Dhubri,2,Dhubri,200402,16346,1098,252000,-0.2048,-0.0527,57.9,40.9,0.8,0.3,9,village-join,1.087
+11,Mankachar,,South Salmara,2,Dhubri,306397,5880,54,306397,0.0,0.4483,93.5,6.1,0.3,0.2,9,village-join,0.832
+12,Jaleshwar,,Goalpara,2,Dhubri,240633,1948,443,205509,0.1709,0.1375,70.6,23.6,5.6,0.2,9,village-join,0.948
+13,Goalpara West,ST,Goalpara,5,Guwahati,176553,6758,57973,205509,-0.1409,-0.1654,58.5,32.9,8.4,0.2,9,village-join,1.124
+14,Goalpara East,,Goalpara,2,Dhubri,215677,14206,5715,205509,0.0495,0.0195,50.9,43.0,5.8,0.3,9,village-join,0.741
+15,Dudhnai,ST,Goalpara,5,Guwahati,189172,16550,67669,205509,-0.0795,-0.1058,28.9,58.8,12.1,0.2,9,village-join,1.015
+16,Abhayapuri,,Bongaigaon,3,Barpeta,190385,34054,5109,205642,-0.0742,-0.1001,47.3,51.0,1.6,0.1,9,village-join,0.914
+17,Srijangram,,Bongaigaon,2,Dhubri,226283,12334,260,205642,0.1004,0.0696,62.1,37.2,0.7,0.1,9,village-join,0.906
+18,Bongaigaon,,Bongaigaon,3,Barpeta,200258,19547,7097,205642,-0.0262,-0.0534,18.5,78.6,2.2,0.7,9,village-join,0.874
+19,Sidli Chirang,ST,Chirang,1,Kokrajhar,245303,9825,113951,219894,0.1155,0.1595,17.7,69.5,12.4,0.4,9,village-join,1.133
+20,Bijni,,Chirang,1,Kokrajhar,194486,23022,57080,219894,-0.1155,-0.0807,32.3,64.6,3.0,0.1,9,village-join,1.005
+21,Bhowanipur-Sorbhog,,Barpeta,3,Barpeta,231379,19546,5679,229678,0.0074,0.0937,49.3,50.1,0.5,0.2,9,village-join,0.923
+22,Mandia,,Barpeta,2,Dhubri,271534,5201,63,229678,0.1822,0.2835,96.0,3.9,0.0,0.1,9,village-join,0.734
+23,Chenga,,Barpeta,2,Dhubri,250112,895,250,229678,0.089,0.1823,90.0,10.0,0.0,0.0,9,village-join,0.76
+24,Barpeta,SC,Barpeta,3,Barpeta,191934,35366,7256,229678,-0.1643,-0.0927,70.9,29.0,0.0,0.1,9,village-join,1.092
+25,Pakabetbari,,Barpeta,3,Barpeta,262321,4744,1039,229678,0.1421,0.24,71.9,27.9,0.1,0.1,9,village-join,1.083
+26,Bajali,,Barpeta,3,Barpeta,170785,14892,11930,229678,-0.2564,-0.1927,26.8,72.9,0.2,0.1,9,village-join,1.27
+27,Chamaria,,Kamrup,5,Guwahati,238611,4939,387,218812,0.0905,0.1279,62.4,35.3,2.1,0.1,9,village-join,1.022
+28,Boko-Chaygaon,ST,Kamrup,5,Guwahati,212342,21306,81588,218812,-0.0296,0.0037,31.4,59.2,9.2,0.1,9,village-join,0.889
+29,Palasbari,,Kamrup,5,Guwahati,238717,18391,36756,218812,0.091,0.1284,16.7,81.2,1.7,0.5,9,village-join,0.935
+30,Hajo-Sualkuchi,SC,Kamrup,3,Barpeta,200312,21346,3706,218812,-0.0845,-0.0531,38.5,61.4,0.1,0.1,9,village-join,0.715
+31,Rangia,,Kamrup,4,Darrang-Udalguri,223930,13965,8535,218812,0.0234,0.0585,36.7,63.1,0.1,0.2,9,village-join,1.022
+32,Kamalpur,,Kamrup,4,Darrang-Udalguri,198960,7253,9498,218812,-0.0907,-0.0595,27.2,72.1,0.6,0.1,9,village-join,1.051
+33,Dispur,,Kamrup (Metropolitan),5,Guwahati,200356,5539,9387,209403,-0.0432,-0.0529,12.7,85.0,0.8,1.5,15,"2001 Guwahati block row, no ward data",0.048
+34,Dimoria,SC,Kamrup (Metropolitan),5,Guwahati,222799,22052,21196,209403,0.064,0.0532,9.1,86.5,4.1,0.2,12,"village-join, partial cover",0.693
+35,New Guwahati,,Kamrup (Metropolitan),5,Guwahati,216594,10071,6741,209403,0.0343,0.0238,12.7,85.0,0.8,1.5,15,"2001 Guwahati block row, no ward data",0.009
+36,Guwahati Central,,Kamrup (Metropolitan),5,Guwahati,203572,11763,7884,209403,-0.0278,-0.0377,12.7,85.0,0.8,1.5,15,"2001 Guwahati block row, no ward data",0.187
+37,Jalukbari,,Kamrup (Metropolitan),5,Guwahati,203694,19133,8052,209403,-0.0273,-0.0371,5.3,87.0,3.6,4.1,9,village-join,4.146
+38,Barkhetri,,Nalbari,3,Barpeta,244998,19216,4898,227265,0.078,0.1581,46.0,53.8,0.1,0.1,9,village-join,1.015
+39,Nalbari,,Nalbari,3,Barpeta,211318,10681,11116,227265,-0.0702,-0.0011,24.5,74.9,0.1,0.4,9,village-join,1.0
+40,Tihu,,Nalbari,3,Barpeta,225480,18969,5635,227265,-0.0079,0.0658,22.5,77.4,0.0,0.1,9,village-join,0.9
+41,Manas,,Baksa,1,Kokrajhar,207404,13147,66178,217726,-0.0474,-0.0196,35.9,62.9,0.9,0.3,9,village-join,1.406
+42,Baksa,ST,Baksa,1,Kokrajhar,210901,7492,104498,217726,-0.0313,-0.0031,7.0,90.2,2.5,0.3,9,village-join,1.027
+43,Tamulpur,ST,Baksa,4,Darrang-Udalguri,229331,12454,92698,217726,0.0533,0.084,11.7,84.4,3.7,0.3,9,village-join,1.118
+44,Goreswar,,Baksa,4,Darrang-Udalguri,223269,27507,68486,217726,0.0255,0.0554,17.3,80.4,1.9,0.4,9,village-join,1.175
+45,Bhergaon,,Udalguri,4,Darrang-Udalguri,186873,10643,66691,193761,-0.0355,-0.1167,4.3,86.4,9.0,0.3,9,village-join,0.978
+46,Udalguri,ST,Udalguri,4,Darrang-Udalguri,186786,2809,81243,193761,-0.036,-0.1171,15.4,64.4,19.9,0.3,9,village-join,1.079
+47,Mazbat,,Udalguri,4,Darrang-Udalguri,200066,7823,42613,193761,0.0325,-0.0543,36.5,53.7,9.6,0.2,9,village-join,1.111
+48,Tangla,,Udalguri,4,Darrang-Udalguri,201318,13808,56548,193761,0.039,-0.0484,15.8,77.0,6.8,0.4,9,village-join,0.935
+49,Sipajhar,,Darrang,4,Darrang-Udalguri,225845,7989,3316,247854,-0.0888,0.0676,34.7,64.9,0.3,0.1,9,village-join,1.09
+50,Mangaldai,,Darrang,4,Darrang-Udalguri,213838,22099,3246,247854,-0.1372,0.0108,45.1,54.2,0.5,0.1,9,village-join,0.765
+51,Dalgaon,,Darrang,4,Darrang-Udalguri,303878,3565,1216,247854,0.226,0.4364,74.1,24.5,1.1,0.3,9,village-join,1.024
+52,Jagiroad,SC,Morigaon,9,Nagaon,265365,67233,52030,256655,0.0339,0.2544,27.8,71.8,0.3,0.1,9,village-join,0.894
+53,Laharighat,,Morigaon,9,Nagaon,277226,6527,7238,256655,0.0802,0.3104,69.3,30.5,0.1,0.1,9,village-join,0.967
+54,Morigaon,,Morigaon,9,Nagaon,227374,31305,61468,256655,-0.1141,0.0748,38.1,61.7,0.1,0.1,9,village-join,0.986
+55,Dhing,,Nagaon,9,Nagaon,224055,4711,3591,233231,-0.0393,0.0591,84.5,15.3,0.1,0.1,9,village-join,0.936
+56,Rupahihat,,Nagaon,9,Nagaon,216919,4190,2530,233231,-0.0699,0.0254,80.3,19.5,0.1,0.1,9,village-join,1.028
+57,Kaliabor,,Nagaon,10,Kaziranga,208043,30130,3159,233231,-0.108,-0.0166,38.8,57.6,3.4,0.2,9,village-join,1.399
+58,Samaguri,,Nagaon,9,Nagaon,212682,9916,1922,233231,-0.0881,0.0053,52.9,45.8,0.9,0.4,9,village-join,0.936
+59,Barhampur,,Nagaon,10,Kaziranga,252685,18095,14657,233231,0.0834,0.1944,47.1,51.7,1.1,0.2,9,village-join,0.898
+60,Nagaon-Batadraba,,Nagaon,9,Nagaon,212564,20031,5392,233231,-0.0886,0.0048,36.7,62.2,0.3,0.7,9,village-join,0.826
+61,Raha,SC,Nagaon,9,Nagaon,254965,45864,37217,233231,0.0932,0.2052,30.6,68.2,0.9,0.3,9,village-join,1.013
+62,Binnakandi,,Nagaon,10,Kaziranga,250237,6074,1207,233231,0.0729,0.1829,58.9,40.6,0.3,0.2,9,village-join,0.986
+63,Hojai,,Nagaon,10,Kaziranga,251806,44652,12358,233231,0.0796,0.1903,48.2,51.1,0.4,0.3,9,village-join,0.842
+64,Lumding,,Nagaon,10,Kaziranga,248353,31546,7361,233231,0.0648,0.174,37.3,61.4,0.7,0.5,9,village-join,0.898
+65,Dhekiajuli,,Sonitpur,11,Sonitpur,225149,13142,35215,208141,0.0817,0.0643,20.4,70.7,8.6,0.3,9,village-join,1.28
+66,Barchalla,,Sonitpur,11,Sonitpur,213087,14302,25535,208141,0.0238,0.0073,31.3,61.3,7.2,0.2,9,village-join,1.22
+67,Tezpur,,Sonitpur,11,Sonitpur,210708,10920,3476,208141,0.0123,-0.004,24.1,73.3,1.7,0.9,9,village-join,0.997
+68,Rangapara,,Sonitpur,11,Sonitpur,215732,2803,21055,208141,0.0365,0.0198,13.2,76.1,10.1,0.6,9,village-join,1.061
+69,Naduar,,Sonitpur,11,Sonitpur,212101,11586,17587,208141,0.019,0.0026,15.9,79.0,4.7,0.4,9,village-join,0.918
+70,Biswanath,,Sonitpur,11,Sonitpur,210899,7988,19743,208141,0.0133,-0.0031,12.3,81.5,4.8,1.4,9,village-join,0.935
+71,Behali,SC,Sonitpur,11,Sonitpur,181591,14200,10174,208141,-0.1276,-0.1416,8.6,82.1,8.2,1.0,9,village-join,0.888
+72,Gohpur,,Sonitpur,11,Sonitpur,195858,12687,56884,208141,-0.059,-0.0742,1.3,90.6,7.9,0.3,9,village-join,0.946
+73,Bihpuria,,Lakhimpur,11,Sonitpur,172020,16102,32577,175746,-0.0212,-0.1869,10.6,85.0,2.5,2.0,9,village-join,0.943
+74,Rongonadi,,Lakhimpur,12,Lakhimpur,175912,16650,12602,175746,0.0009,-0.1685,31.7,61.1,6.8,0.4,9,village-join,1.009
+75,Nowboicha,SC,Lakhimpur,12,Lakhimpur,174601,17517,56289,175746,-0.0065,-0.1747,22.2,71.9,5.7,0.3,9,village-join,1.005
+76,Lakhimpur,,Lakhimpur,12,Lakhimpur,186210,5905,33765,175746,0.0595,-0.1198,14.2,80.8,4.4,0.6,9,village-join,0.994
+77,Dhakuakhana,ST,Lakhimpur,12,Lakhimpur,169986,12330,65053,175746,-0.0328,-0.1965,1.4,97.2,1.1,0.2,9,village-join,1.03
+78,Dhemaji,ST,Dhemaji,12,Lakhimpur,174649,9249,84640,190648,-0.0839,-0.1744,0.9,96.9,1.4,0.9,9,village-join,1.0
+79,Sissibargaon,,Dhemaji,12,Lakhimpur,187445,12579,43174,190648,-0.0168,-0.114,1.7,96.8,0.7,0.8,9,village-join,0.978
+80,Jonai,ST,Dhemaji,12,Lakhimpur,209850,8644,142682,190648,0.1007,-0.008,2.8,94.4,1.3,1.5,9,village-join,1.003
+81,Sadiya,,Tinsukia,12,Lakhimpur,213598,5142,38745,190644,0.1204,0.0097,2.2,92.4,4.6,0.9,9,village-join,0.976
+82,Doomdooma,,Tinsukia,12,Lakhimpur,190185,3639,3704,190644,-0.0024,-0.101,3.0,90.8,5.8,0.5,9,village-join,0.992
+83,Margherita,,Tinsukia,13,Dibrugarh,195289,5169,8303,190644,0.0244,-0.0769,4.2,83.8,8.2,3.8,9,village-join,1.036
+84,Digboi,,Tinsukia,13,Dibrugarh,173260,4665,7998,190644,-0.0912,-0.181,3.7,87.0,6.9,2.5,9,village-join,0.978
+85,Makum,,Tinsukia,13,Dibrugarh,185150,5747,6759,190644,-0.0288,-0.1248,5.5,91.0,2.3,1.2,9,village-join,1.085
+86,Tinsukia,,Tinsukia,13,Dibrugarh,186383,6940,1718,190644,-0.0224,-0.119,2.5,92.1,4.8,0.6,9,village-join,0.951
+87,Chabua-Lahowal,,Dibrugarh,13,Dibrugarh,216050,11667,6294,198545,0.0882,0.0213,3.7,92.9,2.9,0.5,9,village-join,0.942
+88,Dibrugrah,,Dibrugarh,13,Dibrugarh,202877,12484,9621,198545,0.0218,-0.041,12.2,85.3,1.2,1.3,9,village-join,0.92
+89,Khowang,,Dibrugarh,13,Dibrugarh,177687,7972,22224,198545,-0.1051,-0.1601,3.8,93.2,1.9,1.1,9,village-join,1.029
+90,Duliajan,,Dibrugarh,13,Dibrugarh,212257,7617,14837,198545,0.0691,0.0033,3.4,90.6,5.4,0.6,9,village-join,1.035
+91,Tingkhong,,Dibrugarh,13,Dibrugarh,198651,2571,20390,198545,0.0005,-0.061,2.0,91.2,5.6,1.3,9,village-join,0.94
+92,Naharkatia,,Dibrugarh,13,Dibrugarh,183747,5726,14978,198545,-0.0745,-0.1314,2.9,90.7,5.6,0.8,9,village-join,1.049
+93,Sonari,,Charaideo,14,Jorhat,209848,3329,5300,195386,0.074,-0.0081,4.6,89.2,5.0,1.2,9,village-join,1.0
+94,Mahmora,,Charaideo,14,Jorhat,180925,2884,4450,195386,-0.074,-0.1448,4.4,88.8,5.0,1.9,9,village-join,1.038
+95,Demow,,Sibsagar,14,Jorhat,201044,6704,17358,220321,-0.0875,-0.0497,6.0,91.1,1.8,1.0,9,village-join,1.017
+96,Sibsagar,,Sibsagar,14,Jorhat,241541,16965,10489,220321,0.0963,0.1418,14.0,85.0,0.7,0.4,9,village-join,0.985
+97,Nazira,,Sibsagar,14,Jorhat,218378,5877,3936,220321,-0.0088,0.0323,10.4,87.5,1.7,0.4,9,village-join,1.004
+98,Majuli,ST,Majuli,14,Jorhat,159191,22684,75976,159191,0.0,-0.2475,1.5,97.9,0.5,0.0,9,village-join,1.069
+99,Teok,,Jorhat,14,Jorhat,205736,24020,19561,201064,0.0232,-0.0275,5.5,93.4,0.6,0.4,9,village-join,1.028
+100,Jorhat,,Jorhat,14,Jorhat,169267,9841,1802,201064,-0.1581,-0.1999,8.3,89.6,1.1,1.0,9,village-join,1.057
+101,Mariani,,Jorhat,14,Jorhat,193648,8012,4747,201064,-0.0369,-0.0846,4.8,92.8,2.1,0.3,9,village-join,0.905
+102,Titabor,,Jorhat,14,Jorhat,235606,9731,22881,201064,0.1718,0.1137,5.3,89.4,4.5,0.8,9,village-join,0.978
+103,Golaghat,,Golaghat,10,Kaziranga,213233,12081,25941,198467,0.0744,0.0079,9.2,85.5,4.8,0.6,12,"village-join, partial cover",0.552
+104,Dergaon,,Golaghat,10,Kaziranga,195039,16559,13270,198467,-0.0173,-0.0781,9.9,88.5,1.4,0.2,9,village-join,1.008
+105,Bokakhat,,Golaghat,10,Kaziranga,187747,16215,33738,198467,-0.054,-0.1125,4.2,94.6,1.0,0.2,9,village-join,0.932
+106,Khumtai,,Golaghat,10,Kaziranga,183461,7494,2752,198467,-0.0756,-0.1328,7.4,88.4,4.0,0.2,9,village-join,1.004
+107,Sarupathar,,Golaghat,10,Kaziranga,212853,4751,24964,198467,0.0725,0.0062,8.4,77.7,12.3,1.6,12,"village-join, partial cover",0.572
+108,Bokajan,ST,Karbi Anglong,6,Diphu,175130,1120,85362,188714,-0.072,-0.1722,2.2,82.4,14.5,0.9,15,2001 district row (Karbi Anglong),0.012
+109,Howarghat,ST,Karbi Anglong,6,Diphu,194524,12895,115351,188714,0.0308,-0.0805,2.2,82.4,14.5,0.9,15,2001 district row (Karbi Anglong),0.053
+110,Diphu,ST,Karbi Anglong,6,Diphu,196488,6048,105495,188714,0.0412,-0.0712,2.2,82.4,14.5,0.9,15,2001 district row (Karbi Anglong),0.106
+111,Rongkhang,ST,West Karbi Anglong,6,Diphu,142442,7001,74390,123584,0.1526,-0.3267,2.2,82.4,14.5,0.9,15,2001 district row (Karbi Anglong),0.147
+112,Amri,ST,West Karbi Anglong,6,Diphu,104727,2456,72365,123584,-0.1526,-0.505,2.2,82.4,14.5,0.9,15,2001 district row (Karbi Anglong),0.085
+113,Haflong,ST,Dima Hasao,6,Diphu,188079,3360,128428,188079,0.0,-0.111,2.5,69.9,26.7,0.9,15,2001 district row (North Cachar Hills),0.0
+114,Lakhipur,,Cachar,8,Silchar,192386,12137,9424,208281,-0.0763,-0.0906,22.2,70.3,6.9,0.7,9,village-join,0.827
+115,Udharbond,,Cachar,8,Silchar,199533,20518,1658,208281,-0.042,-0.0568,29.3,67.5,2.9,0.3,9,village-join,0.75
+116,Katigorah,,Cachar,8,Silchar,227623,49464,1143,208281,0.0929,0.076,47.3,51.0,1.5,0.2,9,village-join,1.026
+117,Barkhola,,Cachar,8,Silchar,220823,46122,1281,208281,0.0602,0.0438,32.7,65.8,1.3,0.2,9,village-join,1.087
+118,Silchar,,Cachar,8,Silchar,204547,21180,301,208281,-0.0179,-0.0331,21.0,77.5,0.8,0.7,9,village-join,1.199
+119,Sonai,,Cachar,8,Silchar,198970,14702,4,208281,-0.0447,-0.0595,48.9,48.6,2.2,0.3,9,village-join,0.915
+120,Dholai,SC,Cachar,8,Silchar,214082,47097,4937,208281,0.0279,0.012,47.2,51.3,1.3,0.2,9,village-join,1.114
+121,Hailakandi,,Hailakandi,7,Karimganj,247511,41910,692,267318,-0.0741,0.17,51.9,46.6,1.2,0.3,9,village-join,0.895
+122,Algapur-Katlicherra,,Hailakandi,7,Karimganj,287126,15016,122,267318,0.0741,0.3572,60.5,38.4,0.9,0.2,9,village-join,1.104
+123,Karimganj North,,Karimganj,7,Karimganj,265642,36674,293,250792,0.0592,0.2557,56.6,42.8,0.3,0.2,9,village-join,1.08
+124,Karimganj South,,Karimganj,7,Karimganj,295742,18843,34,250792,0.1792,0.398,62.5,36.7,0.8,0.1,9,village-join,1.084
+125,Patharkandi,,Karimganj,7,Karimganj,207836,27142,846,250792,-0.1713,-0.0176,42.2,55.8,1.9,0.1,9,village-join,0.807
+126,Ram Krishana Nagar,SC,Karimganj,7,Karimganj,233948,47638,1618,250792,-0.0672,0.1059,42.1,56.8,1.0,0.0,9,village-join,0.923
