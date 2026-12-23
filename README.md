@@ -10,7 +10,7 @@ stated rules, and who lives where. It shows **indicators and evidence. It does n
 ## What is in this repository
 | Folder | Contents |
 |---|---|
-| `data/` | Per-seat, per-district and per-Lok Sabha tables (CSV), the extracted Commission papers, and comparison tables. Read `DATA_LICENSE.md`. |
+| `data/` | Start with `DATA_DICTIONARY.md`. Per-seat, per-district and per-Lok Sabha tables (CSV), the extracted Commission papers, and comparison tables. Read `DATA_LICENSE.md`. |
 | `docs/METHODS.md` | How each number is made, the error tests, and what the rule checks found. |
 | `docs/GUIDE.md` | How to read the explorer page. |
 | `scripts/` | The scripts that produced the tables. They were written in a scratch workspace, so file paths are hard-coded and need editing before they run. Cleanup is on the to-do list. |
@@ -18,6 +18,12 @@ stated rules, and who lives where. It shows **indicators and evidence. It does n
 | `data/geo/` | Simplified map outlines for the 2023 seats and the pre-2023 seats, with sources, licences and changes in `data/geo/ATTRIBUTION.md`. |
 | `site/` | The explorer page (`index.html`) and its data file `seats.json`. Open `index.html` from a local web server (see below). |
 | `SOURCES.md` | Every source, with who made it, its terms and what we did with it. |
+
+## Quick start for researchers and journalists
+- **One file:** `data/assam_delimitation_evidence_v0.1.0.xlsx` (seats, districts, Lok Sabha seats, comparisons, sources).
+- **For GIS:** `data/assam_seats_2023.geojson` (2023 outlines with every column joined).
+- **For code:** the CSVs in `data/`, described column by column in `data/DATA_DICTIONARY.md`.
+- **Check our numbers yourself:** `python3 scripts/validate.py` (standard library only) re-checks every total against the Commission's printed figures.
 
 ## Four kinds of figure
 - **counted**: printed in the Commission's papers from Census 2001.
