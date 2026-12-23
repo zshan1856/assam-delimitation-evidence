@@ -13,6 +13,7 @@ stated rules, and who lives where. It shows **indicators and evidence. It does n
 | `data/` | Start with `DATA_DICTIONARY.md`. Per-seat, per-district and per-Lok Sabha tables (CSV), the extracted Commission papers, and comparison tables. Read `DATA_LICENSE.md`. |
 | `docs/METHODS.md` | How each number is made, the error tests, and what the rule checks found. |
 | `docs/GUIDE.md` | How to read the explorer page. |
+| `docs/FINDINGS.md` | The main results in one short note, with limits and questions for reviewers. |
 | `scripts/` | The scripts that produced the tables. They were written in a scratch workspace, so file paths are hard-coded and need editing before they run. Cleanup is on the to-do list. |
 | `data/source_data/` | The original inputs, so nothing has to be fetched elsewhere: the Commission's Assam papers (PDF), Assam pages of the 1976 order (PDF), the Census C-01 religion tables (tidy CSV), and the SEDAC 2001 village shapefile (zip). Terms in `SOURCES.md`. |
 | `data/geo/` | Simplified map outlines for the 2023 seats and the pre-2023 seats, with sources, licences and changes in `data/geo/ATTRIBUTION.md`. |
