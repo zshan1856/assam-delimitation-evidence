@@ -39,6 +39,7 @@ Outlines are simplified and credited in `geo/ATTRIBUTION.md`. `assam_seats_2023.
 
 ## EST_language_seats_2023.csv (one row per assembly seat)
 Estimated mother-tongue shares (Census 2001 table C-16), same method and error bands as religion. Columns: EST_assamese_pct, EST_bengali_pct, EST_bodo_pct, EST_hindi_pct, EST_nepali_pct, EST_mishing_pct, EST_karbi_pct, EST_other_pct (everything else), EST_error_band_points, EST_method. **Mother tongue is the language spoken in childhood. It is not ethnicity or religion.** The census groups some local varieties under larger languages (for example Rajbangsi under Bengali, Goalpariya under Assamese in some tables), and the grouping changed between 2001 and 2011.
+Bands were not tested directly for language; see docs/METHODS.md section 4b and data/TEST_language_vs_religion_tehsil_spread.csv. Treat Bodo shares as less certain than the band shows.
 Hill seats (108-112 Karbi Anglong, 113 North Cachar Hills) use the 2001 district row (band 15); Guwahati seats 33, 35, 36 use the Guwahati block row (band 15).
 
 ## EST_lok_sabha_1976_vs_2023_language.csv
