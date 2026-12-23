@@ -14,7 +14,9 @@ stated rules, and who lives where. It shows **indicators and evidence. It does n
 | `docs/METHODS.md` | How each number is made, the error tests, and what the rule checks found. |
 | `docs/GUIDE.md` | How to read the explorer page. |
 | `scripts/` | The scripts that produced the tables. They were written in a scratch workspace, so file paths are hard-coded and need editing before they run. Cleanup is on the to-do list. |
-| `site/index.html` | The explorer page (one self-contained file). It reads `seats.json`, which holds map outlines and is **not** included. See below. |
+| `data/source_data/` | The original inputs, so nothing has to be fetched elsewhere: the Commission's Assam papers (PDF), Assam pages of the 1976 order (PDF), the Census C-01 religion tables (tidy CSV), and the SEDAC 2001 village shapefile (zip). Terms in `SOURCES.md`. |
+| `data/geo/` | Simplified map outlines for the 2023 seats and the pre-2023 seats, with sources, licences and changes in `data/geo/ATTRIBUTION.md`. |
+| `site/` | The explorer page (`index.html`) and its data file `seats.json`. Open `index.html` from a local web server (see below). |
 | `SOURCES.md` | Every source, with who made it, its terms and what we did with it. |
 
 ## Four kinds of figure
@@ -30,19 +32,19 @@ stated rules, and who lives where. It shows **indicators and evidence. It does n
 - Lok Sabha: Dhubri is 45.5% above the state average, Diphu 47.4% below.
 
 ## Running the explorer page
-`site/index.html` needs a `seats.json` next to it. That file includes seat outlines from a GitHub mirror whose licence is
-not stated, so we do not redistribute it. To build your own: get Assam seat outlines you are allowed to use, then adapt
-`scripts/build_data.py` and `scripts/build_pc.py`. The extracted tables in `data/` carry every figure the page shows.
+From the repository folder: `python3 -m http.server` then open `http://localhost:8000/site/`. (Opening the file directly does not work, because browsers block it from reading `seats.json`.)
+The page draws the 2023 seat outlines from `data/geo/`, simplified. Outline sources and licences are in `data/geo/ATTRIBUTION.md`.
+One outline source (saisantoshv3 on GitHub) states no licence; we credit it and will remove it on request.
 
 ## Principles
 - Non-commercial, open source. Code: MIT (`LICENSE`). Our data tables: CC BY 4.0 (`DATA_LICENSE.md`).
 - Every dataset credits the organisations and people behind it. Credit is not permission: where a source states no
-  licence we say so, link to it, and do not redistribute it.
+  licence we say so, credit the owner, and remove on request.
 - Area totals only, never individuals. No inferring caste or religion from names.
 - Same tests whichever party benefits.
 
 ## Known limits
-2001 census base (as the Commission used). OBC and other castes are not counted by the census. Old (1976) seat
+2001 census base (as the Commission used). OBC and other castes are not counted by the census. Old (pre-2023) seat
 outlines are loose, so old-versus-new comparison is at Lok Sabha level only. Hill seats and Guwahati wards have weak or
 no village-level coverage. No election results yet. Single state.
 

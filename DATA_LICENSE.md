@@ -8,4 +8,5 @@ The `commission_paper*.csv/json` files are plain extractions of figures printed 
 India's public Assam delimitation papers (2023). We claim no rights in those figures. They are here so the
 parsing can be checked. The original is the authority: see `SOURCES.md`.
 
-Not included, on purpose: map outlines and raw census tables. See `SOURCES.md` for where to get them.
+The map files in `data/geo/` are **not** ours and are not under CC BY 4.0. Each keeps its original terms (one has none stated),
+stated in `data/geo/ATTRIBUTION.md`. The files in `data/source_data/` are other people's work, included unchanged or only reformatted, under their original terms (see `SOURCES.md`).
