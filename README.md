@@ -50,7 +50,7 @@ Full list of sources and people credited: [`CREDITS.md`](CREDITS.md). Terms for 
 Main sources: Election Commission of India (delimitation papers), Census of India (ORGI), NASA SEDAC / CIESIN and Meiyappan et al. (village shapes), DataMeet (pre-2023 outlines), saisantoshv3 on GitHub (2023 outlines).
 
 ## Principles
-- Non-commercial, open source. Code: MIT (`LICENSE`). Our data tables: CC BY 4.0 (`DATA_LICENSE.md`).
+- Strictly non-commercial, public source. Code: PolyForm Noncommercial 1.0.0 (`LICENSE`). Our data tables: CC BY-NC-SA 4.0 (`DATA_LICENSE.md`). Not for commercial use of any kind; see the terms.
 - Every dataset credits the organisations and people behind it. Credit is not permission: where a source states no
   licence we say so, credit the owner, and remove on request.
 - Area totals only, never individuals. No inferring caste or religion from names.

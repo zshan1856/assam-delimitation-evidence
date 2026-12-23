@@ -2,13 +2,12 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it, and cite the underlying sources listed in SOURCES.md."
 title: "Assam delimitation evidence explorer (pilot)"
 type: software
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-23
 authors:
-  - family-names: "Hasan"
-    given-names: "Zeeshan"
-    alias: "zshan1856"
+  - name: "zshan1856"
+    website: "https://github.com/zshan1856"
 repository-code: "https://github.com/zshan1856/assam-delimitation-evidence"
-license: MIT
+license: PolyForm-Noncommercial-1.0.0
 abstract: "Open pilot comparing Assam's 2023 constituencies with the 2001 census: seat sizes, the Commission's stated rules, and estimated community shares. Indicators and evidence, not a verdict."
 keywords: [delimitation, Assam, India, constituencies, elections, open data]
