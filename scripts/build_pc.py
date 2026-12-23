@@ -1,10 +1,15 @@
+# Reference copy of a build step. Input and output folders live under WORK (set the ADE_WORK
+# environment variable; default ./work). Expected sub-folders are named in the paths below;
+# the raw inputs are downloads described in SOURCES.md and scripts/README.md.
+import os
+WORK=os.environ.get('ADE_WORK','work')
 import json, math, re
 from shapely.geometry import shape
 from shapely import make_valid
 from shapely.ops import unary_union
-D=json.load(open('/home/claude/site/seats.json'))
-pcs=json.load(open('/home/claude/paper6/paper7_pcs.json'))
-mir=json.load(open('/home/claude/mir.dpSYPl/assam.geojson'))
+D=json.load(open(WORK+'/site/seats.json'))
+pcs=json.load(open(WORK+'/paper6/paper7_pcs.json'))
+mir=json.load(open(WORK+'/mir.dpSYPl/assam.geojson'))
 geo={f['properties']['AC_NO']:make_valid(shape(f['geometry'])) for f in mir['features']}
 minx=min(g.bounds[0] for g in geo.values()); maxx=max(g.bounds[2] for g in geo.values()); miny=min(g.bounds[1] for g in geo.values()); maxy=max(g.bounds[3] for g in geo.values())
 k=1000/((maxx-minx)*math.cos(math.radians(26.2)))
@@ -29,5 +34,5 @@ for p in pcs:
       acs=[a['no'] for a in p['acs']],d=path(unary_union([geo[a['no']] for a in p['acs']]))))
 for s in D['seats']: s['pc']=seatpc[s['no']]
 D['pcs']=out; D['pc_avg']=round(avg)
-json.dump(D,open('/home/claude/site/seats.json','w'),separators=(',',':'))
-import os; print(os.path.getsize('/home/claude/site/seats.json')//1024,'KB', [(p['name'],p['dev']) for p in out][:3])
+json.dump(D,open(WORK+'/site/seats.json','w'),separators=(',',':'))
+import os; print(os.path.getsize(WORK+'/site/seats.json')//1024,'KB', [(p['name'],p['dev']) for p in out][:3])

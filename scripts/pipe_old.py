@@ -1,3 +1,8 @@
+# Reference copy of a build step. Input and output folders live under WORK (set the ADE_WORK
+# environment variable; default ./work). Expected sub-folders are named in the paths below;
+# the raw inputs are downloads described in SOURCES.md and scripts/README.md.
+import os
+WORK=os.environ.get('ADE_WORK','work')
 import sys, json, csv, collections, re
 import shapefile
 from shapely.geometry import shape
@@ -8,7 +13,7 @@ from pyproj import Transformer
 U=Transformer.from_crs(4326,32644,always_xy=True).transform
 # seats (mirror, documented source)
 seats={}
-rd0=shapefile.Reader('/home/claude/dm/m/assembly-constituencies/India_AC')
+rd0=shapefile.Reader(WORK+'/dm/m/assembly-constituencies/India_AC')
 F0=[f[0] for f in rd0.fields[1:]]
 from shapely.ops import unary_union
 tmp={}
@@ -32,7 +37,7 @@ for r in T:
     if r['level']=='district' and r['res']=='Total': dist_tot[r['dist']]=vec(r)
 print('tehsil rural rows',len(teh_rural),'town rows',len(town))
 # SEDAC polygons
-rd=shapefile.Reader('/home/claude/sedac01/india-village-census-2001-AS'); F=[f[0] for f in rd.fields[1:]]
+rd=shapefile.Reader(WORK+'/sedac01/india-village-census-2001-AS'); F=[f[0] for f in rd.fields[1:]]
 V=[]
 for sr in rd.iterShapeRecords():
     a=dict(zip(F,sr.record)); 

@@ -1,3 +1,4 @@
+# Run inside a folder holding p.txt (text of the Commission paper) and paper5_ac_2001.csv.
 import re, csv, json
 L=open('p.txt').read().split('\n')[8566:]
 P5={int(r['ac_no']):r for r in csv.DictReader(open('paper5_ac_2001.csv'))}

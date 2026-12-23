@@ -1,3 +1,4 @@
+# Run inside a folder holding p.txt (text of the Commission paper) and paper5_ac_2001.csv.
 import re, csv, collections
 pages=open('p.txt').read().split('\f')
 numx=re.compile(r'^(.*?\S)\s{2,}((?:-?\d+(?:\.\d+)?\s+)*-?\d+(?:\.\d+)?)\s*$')

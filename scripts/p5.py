@@ -1,3 +1,8 @@
+# Reference copy of a build step. Input and output folders live under WORK (set the ADE_WORK
+# environment variable; default ./work). Expected sub-folders are named in the paths below;
+# the raw inputs are downloads described in SOURCES.md and scripts/README.md.
+import os
+WORK=os.environ.get('ADE_WORK','work')
 import re, csv, statistics, json
 t=open('p.txt').read().split('\f')
 rows=[]; dist=None
@@ -18,7 +23,7 @@ w=csv.writer(open('paper5_ac_2001.csv','w',newline='')); w.writerow(['ac_no','ac
 avg=tot/126; dev=[(r[3]/avg-1)*100 for r in rows]
 print('avg %.0f; deviation min %.1f%% max %.1f%%; within +-10%%: %d of 126'%(avg,min(dev),max(dev),sum(abs(d)<=10 for d in dev)))
 # compare to area-based 2011 estimate
-est={int(r['ac_no']):float(r['pop_area_estimate']) for r in csv.DictReader(open('/home/claude/join/seat_pop_new.csv'))}
+est={int(r['ac_no']):float(r['pop_area_estimate']) for r in csv.DictReader(open(WORK+'/join/seat_pop_new.csv'))}
 T=sum(est.values()); import math
 sh=[(r[0],r[1],r[3]/tot,est[r[0]]/T) for r in rows]
 d=[(a-b)/a*100 for _,_,a,b in sh]

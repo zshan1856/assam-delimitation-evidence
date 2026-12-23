@@ -1,3 +1,8 @@
+# Reference copy of a build step. Input and output folders live under WORK (set the ADE_WORK
+# environment variable; default ./work). Expected sub-folders are named in the paths below;
+# the raw inputs are downloads described in SOURCES.md and scripts/README.md.
+import os
+WORK=os.environ.get('ADE_WORK','work')
 import sys, json, csv, collections, re
 import shapefile
 from shapely.geometry import shape
@@ -8,7 +13,7 @@ from pyproj import Transformer
 U=Transformer.from_crs(4326,32644,always_xy=True).transform
 # seats (mirror, documented source)
 seats={}
-for f in json.load(open('/home/claude/mir.dpSYPl/assam.geojson'))['features']:
+for f in json.load(open(WORK+'/mir.dpSYPl/assam.geojson'))['features']:
     seats[f['properties']['AC_NO']]=transform(U,make_valid(shape(f['geometry'])))
 keys=list(seats); sg=[seats[k] for k in keys]; tree=STRtree(sg)
 # religion 2001
@@ -23,7 +28,7 @@ for r in T:
     if r['level']=='district' and r['res']=='Total': dist_tot[r['dist']]=vec(r)
 print('tehsil rural rows',len(teh_rural),'town rows',len(town))
 # SEDAC polygons
-rd=shapefile.Reader('/home/claude/sedac01/india-village-census-2001-AS'); F=[f[0] for f in rd.fields[1:]]
+rd=shapefile.Reader(WORK+'/sedac01/india-village-census-2001-AS'); F=[f[0] for f in rd.fields[1:]]
 V=[]
 for sr in rd.iterShapeRecords():
     a=dict(zip(F,sr.record)); 
@@ -60,7 +65,7 @@ for a,g,p in V:
         st_true[s]+=q*float(a['P_ST'] or 0)/p; st_smooth[s]+=q*stsh
         sc_true[s]+=q*float(a['P_SC'] or 0)/p; sc_smooth[s]+=q*scsh
 print('religion join: villages matched %.1f%% of village people; towns matched %.1f%%'%(100*ok_v/(ok_v+miss_v),100*ok_t/max(1,ok_t+miss_t)))
-P5={int(r['ac_no']):r for r in csv.DictReader(open('/home/claude/paper6/paper5_ac_2001.csv'))}
+P5={int(r['ac_no']):r for r in csv.DictReader(open(WORK+'/paper6/paper5_ac_2001.csv'))}
 out=[]
 for s in sorted(P5):
     o=P5[s]; pop=int(o['pop_2001']); cov=popin[s]/pop

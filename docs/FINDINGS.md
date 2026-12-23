@@ -22,6 +22,7 @@ Scheduled Caste seats rose from 8 to 9 and Scheduled Tribe seats from 16 to 19. 
 ## 4. Before and after, by Lok Sabha seat (estimates)
 We laid the 2001 census mix over the old seat outlines (1976 order, DataMeet outlines) and the new ones. The old outlines are rough, so this is done for Lok Sabha seats only, not assembly seats. Muslim share, estimate:
 - Barpeta 53.8% to 43.2%; Nowgong to Nagaon 45.0% to 52.5%; Dhubri 70.3% to 73.3%; Kokrajhar 22.0% to 26.0%; Mangaldoi to Darrang-Udalguri 32.6% to 30.6%; Karimganj 53.4% to 54.3%.
+- How sure are these? We moved the old outlines by up to 5 km and re-ran the numbers (`data/TEST_old_outline_shift.csv`). Barpeta (-10.6 points) and Nowgong to Nagaon (+7.5) are larger than the largest shift effect we saw for those seats (4.5 and 3.8), so they stand as estimates. Dhubri (+3.0), Kokrajhar (+4.0), Mangaldoi to Darrang-Udalguri (-2.0) and Karimganj (+0.9) are within what a shifted map alone could produce, so we do not read them as changes.
 - The Barpeta/Nagaon pair moved the most. Assamese speakers show a matching shift (Barpeta 51% to 66%; Nowgong to Nagaon 58% to 71%).
 - Limits: margins of several points, and the old outlines can sit off the real lines. The tables are in `data/EST_lok_sabha_1976_vs_2023_religion.csv` and `..._language.csv`.
 

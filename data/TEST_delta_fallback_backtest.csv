@@ -1,0 +1,8 @@
+topic,group,clean_tehsils,fallback_abs_error_p50_pts,fallback_abs_error_p90_pts,no_change_abs_error_p50_pts,no_change_abs_error_p90_pts
+lang,assamese,93,2.26,5.92,1.73,6.99
+lang,bengali,93,1.21,6.15,1.84,7.06
+lang,bodo,93,0.12,1.11,0.11,1.42
+lang,hindi,93,0.74,4.11,0.7,6.52
+rel,christian,93,0.15,1.07,0.21,0.84
+rel,hindu,93,1.14,3.32,2.01,4.99
+rel,muslim,93,1.29,3.33,1.31,4.62

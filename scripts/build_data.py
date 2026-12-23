@@ -1,10 +1,15 @@
+# Reference copy of a build step. Input and output folders live under WORK (set the ADE_WORK
+# environment variable; default ./work). Expected sub-folders are named in the paths below;
+# the raw inputs are downloads described in SOURCES.md and scripts/README.md.
+import os
+WORK=os.environ.get('ADE_WORK','work')
 import csv, json, re, collections, math
 from shapely.geometry import shape
 from shapely import make_valid
 norm=lambda s: re.sub(r'[^a-z]','',s.lower().replace('metropolitan','metro'))
 # Paper-1 district table
 rows=[];sect='A'
-for l in open('/home/claude/paper6/p.txt').read().split('\n')[110:200]:
+for l in open(WORK+'/paper6/p.txt').read().split('\n')[110:200]:
     if 'AUTONOMOUS DISTRICTS' in l: pass
     m=re.match(r'\s*(\d+)\s*(?:\$\s*)?([A-Za-z][A-Za-z ()]+?)\s{2,}(\d{6})\s+(\d+)\s+(\d+)\s+(\d+)\s+[\d.]+\s+[\d.]+\s+(\d+)\s+(\d+)\s+([ABC])\s+([\d.]+)\s+(\d+)\s+(\d+)(?:\s*\(([+-]\d+)\))?',l)
     if m:
@@ -24,7 +29,7 @@ for u in U:
     g=groups[int(u['ac_no'])]; k=u['parent_line']
     part = 1 if re.search(r'part',k,re.I) else 0
     e=g.setdefault(k,[k,0,part]); e[1]+=int(u['pop_2001'])
-mir=json.load(open('/home/claude/mir.dpSYPl/assam.geojson'))
+mir=json.load(open(WORK+'/mir.dpSYPl/assam.geojson'))
 geo={}
 for f in mir['features']:
     g=make_valid(shape(f['geometry'])); geo[f['properties']['AC_NO']]=g
@@ -50,7 +55,7 @@ for r in P5:
         dev_state=round(pop/state-1,4),dev_dist=round(pop/davg-1,4),dist_avg=round(davg),
         units=[[a,b,c] for a,b,c in groups[no].values()],d=path(geo[no])))
 out=dict(state_avg=round(state),W=W,H=H,seats=seats,districts=[{**r,'avg':round(r['pop']/r['proposed'])} for r in rows])
-json.dump(out,open('/home/claude/site/seats.json','w'),separators=(',',':'))
-import os;print('seats.json KB',os.path.getsize('/home/claude/site/seats.json')//1024,'H',H)
+json.dump(out,open(WORK+'/site/seats.json','w'),separators=(',',':'))
+import os;print('seats.json KB',os.path.getsize(WORK+'/site/seats.json')//1024,'H',H)
 dd=[abs(s['dev_dist']) for s in seats]; print('within10',sum(x<=.10 for x in dd),'beyond10',sum(x>.10 for x in dd),'beyond15',sum(x>.15 for x in dd))
 print([ (s['name'],s['district'],round(s['dev_dist']*100,1)) for s in seats if s['no'] in (1,8,11,51)])
