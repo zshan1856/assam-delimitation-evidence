@@ -36,6 +36,10 @@ From the repository folder: `python3 -m http.server` then open `http://localhost
 The page draws the 2023 seat outlines from `data/geo/`, simplified. Outline sources and licences are in `data/geo/ATTRIBUTION.md`.
 One outline source (saisantoshv3 on GitHub) states no licence; we credit it and will remove it on request.
 
+## Credits
+Full list of sources and people credited: [`CREDITS.md`](CREDITS.md). Terms for each source: [`SOURCES.md`](SOURCES.md). To cite: see `CITATION.cff`.
+Main sources: Election Commission of India (delimitation papers), Census of India (ORGI), NASA SEDAC / CIESIN and Meiyappan et al. (village shapes), DataMeet (pre-2023 outlines), saisantoshv3 on GitHub (2023 outlines).
+
 ## Principles
 - Non-commercial, open source. Code: MIT (`LICENSE`). Our data tables: CC BY 4.0 (`DATA_LICENSE.md`).
 - Every dataset credits the organisations and people behind it. Credit is not permission: where a source states no
