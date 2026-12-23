@@ -30,4 +30,9 @@ check("14 Lok Sabha seats; assembly seats add to 126", len(lok) == 14 and sum(in
 check("Lok Sabha populations add to the state total", sum(int(l["pop_2001"]) for l in lok) == 26655528)
 within = sum(abs(float(s["gap_from_district_avg"])) <= 0.10 for s in seats)
 check("98 seats within 10% of district average, 28 beyond", within == 98, f"{within} within, {126-within} beyond")
+import os
+for fn,keys in (("EST_mix_change_2001_to_2011_seats_2023.csv",(("hindu","muslim","christian","other_religion"),("assamese","bengali","bodo","hindi","nepali","mishing","karbi","other_language"))),):
+    rows=list(csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","data",fn))))
+    okall=all(abs(sum(float(r["EST_%s_pct_%s"%(k,y)]) for k in grp)-100)<0.6 for r in rows for grp in keys for y in ("2001","2011mix"))
+    check("2001 and 2011 mix shares add to 100 in all 126 seats",len(rows)==126 and okall)
 print("\nALL CHECKS PASSED" if ok else "\nSOME CHECKS FAILED"); sys.exit(0 if ok else 1)
