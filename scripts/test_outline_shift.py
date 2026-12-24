@@ -9,7 +9,7 @@ from pathlib import Path
 from shapely.affinity import translate
 REPO=Path(__file__).resolve().parents[1]
 src=open(REPO/'scripts/build_language_estimates.py').read().split('new,_=load(')[0]
-sys.argv=[sys.argv[0],'/tmp/_shift_unused']
+sys.argv=[sys.argv[0],__import__('os').path.join(__import__('tempfile').gettempdir(),'_shift_unused')]
 g={'__file__':str(REPO/'scripts/build_language_estimates.py'),'__name__':'shift'}
 exec(compile(src,'build_language_estimates.py','exec'),g)
 V,share,teh,town,K,load,STRtree=g['V'],g['share'],g['teh'],g['town'],g['K'],g['load'],g['STRtree']

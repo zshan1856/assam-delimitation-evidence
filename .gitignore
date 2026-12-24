@@ -1,3 +1,5 @@
 *.shp
 *.dbf
 *.pdf
+__pycache__/
+*.pyc

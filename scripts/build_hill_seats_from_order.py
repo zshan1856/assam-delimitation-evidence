@@ -5,7 +5,7 @@ Seats 108-112 share Karbi Anglong. Their Paper-6 units are whole development blo
 village or town of the same name (towns exactly; blocks to the village named like the block, nearest to the seat's other anchors) and the rest is filled by the
 same balanced nearest-anchor method as build_seats_from_order.py, balanced to the Paper-5 totals. This is VERY rough: about a dozen anchors for five seats, no hold-out test is possible.
 Run after build_seats_from_order.py; it adds the six seats to data/geo/assam_assembly_2023_from_order.geojson and data/TEST_seats_from_order.csv.
-Needs env SHRUG (default /home/claude/dl.bd4rDm/data/shrug-village-pc11.geojsonl) and CENSUS_DIR (pca_village.csv, pca_town.csv)."""
+Needs env SHRUG (path to shrug-village-pc11.geojsonl) and CENSUS_DIR (folder with pca_village.csv and pca_town.csv); see docs/REPRODUCE.md in the all-India repository for where to get them."""
 import csv,json,os,collections,difflib,importlib.util
 import numpy as np
 from shapely.geometry import shape,mapping
@@ -13,7 +13,7 @@ from shapely.ops import unary_union,transform
 from pyproj import Transformer
 from scipy.spatial import cKDTree
 spec=importlib.util.spec_from_file_location("b","scripts/build_seats_from_order.py"); b=importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
-CD=os.environ.get("CENSUS_DIR","/home/claude/census"); SH=os.environ.get("SHRUG","/home/claude/dl.bd4rDm/data/shrug-village-pc11.geojsonl")
+CD=os.environ["CENSUS_DIR"]; SH=os.environ["SHRUG"]
 fw=Transformer.from_crs(4326,32646,always_xy=True).transform; bw=Transformer.from_crs(32646,4326,always_xy=True).transform
 pop={};nm={}
 for r in csv.reader(open(CD+"/pca_village.csv")):
