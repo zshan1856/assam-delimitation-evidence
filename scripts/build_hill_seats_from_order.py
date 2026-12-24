@@ -86,3 +86,26 @@ feats["features"].sort(key=lambda f:f["properties"]["ac_no"]); rows.sort(key=lam
 json.dump(feats,open("data/geo/assam_assembly_2023_from_order.geojson","w"))
 with open("data/TEST_seats_from_order.csv","w",newline="") as fh: w=csv.writer(fh); w.writerow(hdr); w.writerows(rows)
 print("seats in file",len(feats["features"]))
+# 2011 religion shares of the hill seats from the four Karbi Anglong / four Dima Hasao sub-districts' Census 2011 rows (rural villages, urban towns), laid over the seat shapes above.
+# 2011 only: no 2001 counterpart exists on this map, so no change is given. The five Karbi seats inherit the roughness of their shapes.
+REL={}
+for r in csv.DictReader(open("data/source_data/census_C01_religion_assam_2001_2011_tidy.csv")):
+    if r["year"]=="2011" and r["level"]=="tehsil" and r["dist"] in("314","315"):
+        REL[(r["dist"],r["tehsil"],r["res"])]=[int(r[k]) for k in("total","hindu","muslim","christian")]
+dist_urb={d:REL.get((d,s,"Urban")) for (d,s,t) in REL for s in [s] if t=="Urban"}
+tot=collections.defaultdict(lambda:np.zeros(4))
+for i,a in enumerate(A):
+    if a["pop"]<=0 or out[i]==0: continue
+    d,sd=a["did"],a["tid"][len(a["did"]):]
+    row=REL.get((d,sd,"Urban")) if a["level"]=="TOWN" else REL.get((d,sd,"Rural"))
+    if not row: row=REL.get((d,sd,"Total"))
+    if not row or row[0]<=0: continue
+    sh=np.array(row[1:])/row[0]; tot[int(out[i])]+=a["pop"]*np.array([1.0,*sh])
+with open("data/from_order_shapes/HILL_seats_2011_religion_from_subdistricts.csv","w",newline="") as fh:
+    w=csv.writer(fh); w.writerow(["seat_no","seat_name","people_2011_on_shape","hindu_pct","muslim_pct","christian_pct","other_pct","note"])
+    for s in seats+[113]:
+        t=tot[s]; 
+        if t[0]<=0: continue
+        sh=t[1:]/t[0]*100
+        w.writerow([s,names[s][0],round(t[0]),round(sh[0],1),round(sh[1],1),round(sh[2],1),round(100-sh.sum(),1),"2011 only; shape is a sketch" if s!=113 else "2011 only; whole Dima Hasao"])
+print(open("data/from_order_shapes/HILL_seats_2011_religion_from_subdistricts.csv").read())

@@ -17,7 +17,7 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from shapely import make_valid
 from scipy.spatial import cKDTree
-TOL=0.05
+TOL=0.05; USE4=True
 def norm(s):
     s=s.lower()
     s=re.sub(r"\b(vcdc|village|gaon|gp|g\.p\.|g\.p|g p|excluding|exluding|town committee|municipal board|municipality board|municipality|board|m\.b\.|mb|t\.c\.|tc|og|dev\.?\s*block|development block|block)\b","",s)
@@ -33,8 +33,8 @@ def load():
             if g.is_empty: continue
             A.append(dict(name=a["NAME"],did=a["DID"],tid=a["DID"]+a["TID"],level=a["LEVEL"],pop=int(a["TOT_P"] or 0))); G.append(g)
     return A,G
-SEATNAME={}
-def anchors(A,G,U):
+SEATNAME={}; STAGE4={}; T0S={}
+def anchors(A,G,U,UP=()):
     idx=collections.defaultdict(list); bypop=collections.defaultdict(list); bynm=collections.defaultdict(list)
     N=[norm(a["name"]) for a in A]
     for i,a in enumerate(A):
@@ -70,6 +70,41 @@ def anchors(A,G,U):
                 for n2 in difflib.get_close_matches(nm,names,n=6,cutoff=0.86): c+=[i for i in bynm[n2] if A[i]["did"] in al and A[i]["pop"]<=p]
             if c:
                 anch[k]=min(c,key=lambda i:np.hypot(*(Cn[i]-ce[s]))) if s in ce else max(c,key=lambda i:(A[i]["level"]=="TOWN",A[i]["pop"]));how[k]="name" 
+    # stage 4 (only for seats that still have no anchor): (a) villages and gaon panchayats listed by name without a population: one polygon of that name inside the seat's
+    # districts, kept if within 25 km of the median of such matches; (b) a whole 2001 sub-district whose people are 90-105% of the seat's Paper-5 total (Majuli island).
+    # Using these name-only anchors for every seat was tested and lowered hold-out accuracy (77% against 81%), so they are not used elsewhere.
+    have={int(U[k]["ac_no"]) for k in anch}
+    for s_no in sorted({int(u["ac_no"]) for u in U}-have):
+        al=set().union(*[allowed.get(u["district"],set()) for u in list(U)+list(UP) if int(u["ac_no"])==s_no])
+        hits=[];multi=[]
+        for u in UP:
+            if int(u["ac_no"])!=s_no: continue
+            c=[i for i in bynm.get(norm(u["unit_line"]),[]) if A[i]["did"] in al and len(norm(u["unit_line"]))>=4]
+            if len(c)==1: hits.append(c[0])
+            elif c: multi.append(c)
+        if len(hits)>=2:
+            med0=np.median(Cn[hits],axis=0)
+            for c in multi:
+                j=min(c,key=lambda i:np.hypot(*(Cn[i]-med0)))
+                if np.hypot(*(Cn[j]-med0))<=15000: hits.append(j)
+            med=np.median(Cn[hits],axis=0); claimed=set(anch.values()); hits=[i for i in hits if np.hypot(*(Cn[i]-med))<=25000 and i not in claimed]
+            for i in hits: STAGE4[i]=s_no
+            if hits: print("seat",s_no,"name-only anchors",len(hits)); continue
+        stems={re.sub(r"(?i)\s*(i\.t\.)?\s*dev\.?\s*block.*$","",u["parent_line"]).strip().lower() for u in list(U)+list(UP) if int(u["ac_no"])==s_no and re.search(r"(?i)dev\.?\s*block",u["parent_line"])}
+        sub=[i for i,a in enumerate(A) if a["did"] in al and any(len(t)>=5 and t.split()[0] in a["name"].lower() for t in stems) and i not in anch.values()]
+        if len(sub)>=3:
+            med=np.median(Cn[sub],axis=0); sub=[i for i in sub if np.hypot(*(Cn[i]-med))<=25000]
+            for i in sub: STAGE4[i]=s_no
+            print("seat",s_no,"polygons named like its development block",len(sub)); continue
+        ts=collections.Counter()
+        for i,a in enumerate(A):
+            if a["did"] in al: ts[a["tid"]]+=a["pop"]
+        whole=all(re.search(r'(?i)dev|block',u['unit_line']) for u in U if int(u['ac_no'])==s_no) and not any('(Part)' in u['parent_line'] for u in list(U)+list(UP) if int(u['ac_no'])==s_no)
+        fit=[] if not whole else [t for t,v in ts.items() if 0.90*T0S[s_no]<=v<=1.05*T0S[s_no]]
+        if len(fit)==1:
+            for i,a in enumerate(A):
+                if a["tid"]==fit[0]: STAGE4[i]=s_no
+            print("seat",s_no,"whole sub-district",fit[0])
     # seats still without an anchor: use the polygon named like the seat or like one of its units, anywhere in the seat's districts
     for s_no in sorted({int(u["ac_no"]) for u in U}-{int(U[k]["ac_no"]) for k in anch}):
         al=set().union(*[allowed.get(u["district"],set()) for u in U if int(u["ac_no"])==s_no])
@@ -177,9 +212,13 @@ def main():
     U=[u for u in csv.DictReader(open("data/commission_paper6_units_2001.csv")) if u["pop_2001"] and u["pop_2001"]!="0"]
     T0={int(r["seat_no"]):int(r["pop_2001"]) for r in csv.DictReader(open("data/assam_seats_2023.csv"))}
     names={int(r["seat_no"]):(r["seat_name"],r["district"],r["reserved"]) for r in csv.DictReader(open("data/assam_seats_2023.csv"))}
-    SEATNAME.update({k:v[0] for k,v in names.items()})
-    A,G=load(); anch,how,allowed,Cn=anchors(A,G,U)
+    T0S.update(T0); SEATNAME.update({k:v[0] for k,v in names.items()})
+    UP=[u for u in csv.DictReader(open("data/commission_paper6_units_2001.csv")) if not(u["pop_2001"] and u["pop_2001"]!="0") and u["part_flag"]=="" and not u["unit_line"].startswith(("Assembly","2001","No.","%","Constituency")) and u["parent_line"]!=u["unit_line"]]
+    A,G=load(); anch,how,allowed,Cn=anchors(A,G,U,UP if USE4 else ())
     lab={i:int(U[k]["ac_no"]) for k,i in anch.items()}
+    for i,s_ in STAGE4.items():
+        if i in lab and lab[i]!=s_: print('stage-4 anchor of seat',s_,'is already an anchor of seat',lab[i],A[i]['name'])
+        lab.setdefault(i,s_)
     print("polygons",len(A),"anchors",len(anch),collections.Counter(how.values()),"people in anchored units",sum(int(U[k]["pop_2001"]) for k in anch),"of",sum(int(u["pop_2001"]) for u in U))
     # hold-out: hide a quarter of the anchors, rebuild, see how many hidden polygons land in their seat
     P=np.array([a["pop"] for a in A]); nb=neighbours(G); built=sorted(set(lab.values()))
