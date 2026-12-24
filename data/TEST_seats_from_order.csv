@@ -101,6 +101,12 @@ seat,name,district,polygons,anchor_polygons,people_2001_order,people_2001_on_bui
 105,Bokakhat,Golaghat,175,1,187747,197196,5.0
 106,Khumtai,Golaghat,197,1,183461,192534,4.9
 107,Sarupathar,Golaghat,154,2,212853,157519,-26.0
+108,Bokajan,Karbi Anglong,558,1,175130,133666,-23.7
+109,Howarghat,Karbi Anglong,823,3,194524,204243,5.0
+110,Diphu,Karbi Anglong,633,1,196488,206310,5.0
+111,Rongkhang,West Karbi Anglong,228,1,142442,157519,10.6
+112,Amri,West Karbi Anglong,337,2,104727,111573,6.5
+113,Haflong,Dima Hasao,626,0,188079,,whole district
 114,Lakhipur,Cachar,243,7,192386,199174,3.5
 115,Udharbond,Cachar,106,17,199533,177733,-10.9
 116,Katigorah,Cachar,236,15,227623,221734,-2.6

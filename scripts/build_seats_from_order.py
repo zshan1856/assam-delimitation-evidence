@@ -146,14 +146,14 @@ def balance(A,G,out,fixed,target,tol=TOL,rounds=60):
         moved+=mv
         if mv==0: break
     return out,moved
-def smooth(A,G,out,fixed,nb,rounds=4):
+def smooth(A,G,out,fixed,nb,rounds=4,frac=0.6,minn=3):
     out=out.copy(); P=np.array([a["pop"] for a in A])
     for r in range(rounds):
         ch=0
         for i in range(len(A)):
             if i in fixed or not nb[i]: continue
             c=collections.Counter(out[j] for j in nb[i]); t,n=c.most_common(1)[0]
-            if t!=out[i] and t!=0 and n>=3 and n/len(nb[i])>=0.6 and out[i]!=0 and any(A[j]["did"]==A[i]["did"] for j in nb[i] if out[j]==t): out[i]=t; ch+=1
+            if t!=out[i] and t!=0 and n>=minn and n/len(nb[i])>=frac and out[i]!=0 and any(A[j]["did"]==A[i]["did"] for j in nb[i] if out[j]==t): out[i]=t; ch+=1
         if ch==0: break
     return out
 def neighbours(G):

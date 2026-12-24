@@ -144,7 +144,8 @@ def poly_mix(a):
     cache[ck]=(m01,m11,w); return cache[ck]
 # 2023 seats
 seats={}
-for f in json.load(open(REPO/'data/geo/assam_assembly_2023_simplified.geojson'))['features']: seats[f['properties']['ac_no']]=transform(U,make_valid(shape(f['geometry'])))
+SEATS_FILE=os.environ.get('SEATS_FILE','data/geo/assam_assembly_2023_simplified.geojson')   # SEATS_FILE=data/geo/assam_assembly_2023_from_order.geojson uses the seats drawn from the order
+for f in json.load(open(REPO/SEATS_FILE))['features']: seats[int(f['properties']['ac_no'])]=transform(U,make_valid(shape(f['geometry'])))
 keys=list(seats); sg=[seats[k] for k in keys]; tree=STRtree(sg)
 KR=RG+['other']; KL=LG+['other']
 acc={y:{'rel':collections.defaultdict(collections.Counter),'lang':collections.defaultdict(collections.Counter)} for y in (2001,2011)}
@@ -174,6 +175,10 @@ def shares(n,y,topic,keyl):
 rows=[]; seatvals={}
 for r in S:
     n=int(r['seat_no']); cov=pop[n]/int(r['pop_2001'])
+    if n not in FIX and pop[n]==0:       # seat has no shape in the chosen outline file: no estimate
+        for topic,keyl in (('rel',KR),('lang',KL)): seatvals[(n,topic)]=([0]*len(keyl),[0]*len(keyl))
+        rows.append([n,r['seat_name'],r['district']]+['']*(3*(len(KR)+len(KL)))+['','no shape in this outline file',''])
+        continue
     ws=weakp[n]/pop[n] if pop[n] else 0
     if n in FIX: band=15; method=FIX[n][1]
     else:
