@@ -14,3 +14,7 @@ They are not survey-grade and must not be used to decide where a boundary runs. 
 - **Licence:** Creative Commons Attribution 2.5 India (https://creativecommons.org/licenses/by/2.5/in/). Attribution is given here; changes are listed below.
 - **Known issue (from DataMeet's README):** the data "has some shift". Our check: seat numbers and all 14 Lok Sabha groupings match the 1976 Delimitation Order exactly, but total area is 81,200 km2 against about 78,400 for Assam.
 - **What we changed:** Assam only; multi-part seats merged; shapes repaired and simplified (tolerance 0.003 degrees); fields renamed (`ac_no`, `ac_name`, `lok_sabha`, `status`).
+
+## assam_assembly_2023_from_order.geojson
+- **Made by us** (script `scripts/build_seats_from_order.py`, 24 Dec 2026) from the Delimitation Commission's 2023 papers (Paper-5 seat totals, Paper-6 village and unit lists, Election Commission of India) and the SEDAC 2001 village polygons (see CREDITS.md for the credit and licence). Simplified to about 60 m. No third-party outline was used, so this file carries the licence of our data tables (CC BY-NC-SA 4.0) plus the SEDAC terms.
+- Experimental, 115 of 126 seats, rough edges: see docs/METHODS.md section 11 for accuracy and the seats not built.
